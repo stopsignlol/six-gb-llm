@@ -1,0 +1,30 @@
+{
+  "model": "majorana",
+  "model_name": "Majorana-1S-1.5bpw (Inkling-2-Mini 26.4B Looped MoE)",
+  "gguf_path": "$HOME/majorana-exp/models/Majorana-1-1.5bpw.gguf",
+  "baseline_build": "$HOME/majorana-exp/llama.cpp-mach1/build-tu116/bin/llama-server",
+  "baseline_ref_id": "BENCH-003",
+  "recorded_at": "2026-12-25",
+  "locked_at": "2026-12-27",
+  "baseline_metrics": {
+    "ctx": 32768,
+    "llama_bench_tg64_tps": 15.21,
+    "llama_bench_pp128_tps": 48.97,
+    "server_4k_tg_tps": 15.82,
+    "server_4k_pp_tps": 54.93,
+    "quality_score": 100.0,
+    "quality_max": 100.0,
+    "smoke_pass_count": 17,
+    "smoke_graded": 17,
+    "peak_vram_mib": 5571,
+    "peak_gpu_temp_c": 76.0,
+    "tool_call_native_ok": true
+  },
+  "gate_floors": {
+    "max_vram_mib": 5740,
+    "max_gpu_temp_c": 80.0,
+    "min_quality_score": 100.0,
+    "min_pp_tps": 45.0,
+    "min_warm_tg_tps": 15.2
+  }
+}

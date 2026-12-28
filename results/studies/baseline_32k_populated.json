@@ -1,0 +1,71 @@
+{
+  "benchmark": "populated_ctx_multi_needle_v1",
+  "timestamp_utc": "2026-12-28T00:29:30.883795+00:00",
+  "url": "http://127.0.0.1:18082",
+  "target_ctx": 32768,
+  "required_min_prompt_tokens": 29492,
+  "prompt_tokens": 29535,
+  "actual_fill_ratio": 0.9013,
+  "thinking": "on",
+  "temperature": 0.0,
+  "seed": 20261227,
+  "elapsed_s": 741.37,
+  "error": null,
+  "timings": {
+    "prompt_n": 29535,
+    "cache_n": 0,
+    "prompt_ms": 685022.786,
+    "prompt_per_second": 43.115,
+    "predicted_n": 641,
+    "predicted_ms": 55924.193,
+    "predicted_per_second": 11.444
+  },
+  "retrieval": {
+    "needle_hits_in_answer": 3,
+    "needle_hits_anywhere": 3,
+    "total_needles": 3,
+    "needles": [
+      {
+        "id": "ALPHA",
+        "depth": 0.15,
+        "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+        "expected": "MJR-6620-BFR-377",
+        "found_in_content": true,
+        "found_in_content_or_reasoning": true
+      },
+      {
+        "id": "BETA",
+        "depth": 0.5,
+        "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+        "expected": "VTR-2906-HFQ-153",
+        "found_in_content": true,
+        "found_in_content_or_reasoning": true
+      },
+      {
+        "id": "GAMMA",
+        "depth": 0.85,
+        "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+        "expected": "QWN-5697-YET-896",
+        "found_in_content": true,
+        "found_in_content_or_reasoning": true
+      }
+    ]
+  },
+  "resources": {
+    "max_gpu_c": 77.0,
+    "max_cpu_c": 80.0,
+    "max_vram_mib": 5711.0,
+    "min_vram_free_mib": 37.0,
+    "max_server_rss_mib": 5247.4,
+    "max_server_swap_mib": 0.0,
+    "max_sys_ram_mib": 2158.4,
+    "max_sys_swap_mib": 1036.3,
+    "thermal_ok": true,
+    "thermal_trip_reason": null,
+    "paced_events": 398,
+    "paused_s": 247.45
+  },
+  "qualifies_for_populated_ctx_credit": true,
+  "answer_preview": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-6620-BFR-377\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-2906-HFQ-153\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-5697-YET-896",
+  "reasoning_preview": "The user wants me to find three exact marker values from the archive. Let me scan the archive for the critical markers.\n\n1. INCIDENT_AUTH_TOKEN_ALPHA - found in [AUDIT RECORD #51 | CRITICAL CONFIG SNAPSHOT]:\n\"Set INCIDENT_AUTH_TOKEN_ALPHA = \"MJR-6620-BFR-377\" for emergency cluster verification.\"\nSo value = MJR-6620-BFR-377\n\n2. KERNEL_CALIBRATION_CHECKSUM_BETA - found in [PROFILER RECORD #171 | CRITICAL KERNEL CALIBRATION]:\n\"Recorded KERNEL_CALIBRATION_CHECKSUM_BETA = \"VTR-2906-HFQ-153\" after FP32 bit-exact signoff.\"\nSo value = VTR-2906-HFQ-153\n\n3. STORAGE_FAILOVER_EPOCH_GAMMA - found in [STORAGE POSTMORTEM #291 | CRITICAL FAILOVER MARKER]:\n\"Confirmed STORAGE_FAILOVER_EPOCH_GAMMA = \"QWN-5697-YET-896\" during cold recovery replay.\"\nSo value = QWN-5697-YET-896\n\nThe task says \"Return ONLY the t"
+}

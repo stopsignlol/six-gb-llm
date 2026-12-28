@@ -1,0 +1,51 @@
+{
+  "schema": "trace_opt_baseline_v1",
+  "model": "cascade",
+  "pinned_at": "2026-12-25",
+  "source_artifacts": [
+    "$HOME/cascade-exp/validation/fast/speed_summary.json",
+    "$HOME/cascade-exp/ctx/ncmoe28_p16384.stdout",
+    "$HOME/cascade-exp/ctx/ncmoe28_p32768.stdout",
+    "$HOME/cascade-exp/ctx/ncmoe30_p65536.stdout",
+    "$HOME/cascade-exp/ctx/ncmoe32_p121000.stdout",
+    "$HOME/cascade-exp/sting/summary.json"
+  ],
+  "runtime": "$HOME/TRACE/llama-latest/llama-b13171/llama-server",
+  "model_path": "$HOME/cascade-exp/models/Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q2_0.gguf",
+  "recommended_profile": {
+    "ncmoe": 28,
+    "threads": 6,
+    "ctk": "q8_0",
+    "ctv": "q8_0"
+  },
+  "metrics": {
+    "median_tg_tps": 26.74,
+    "warm_tg_range_tps": [
+      24.47,
+      43.5
+    ],
+    "cold_tg_range_tps": [
+      3.71,
+      6.93
+    ],
+    "pp_16k_tps": 150.3,
+    "pp_32k_tps": 133.04,
+    "pp_64k_ncmoe30_tps": 108.32,
+    "pp_121k_ncmoe32_tps": 82.45,
+    "tg8_121k_ncmoe32_tps": 34.31,
+    "tg128_d2048_kvq8_tps": 41.06,
+    "tg128_d8192_ncmoe30_tps": 39.02,
+    "sting_passed": 0,
+    "sting_total": 3,
+    "tool_call_native_ok": false,
+    "quality_score": 1.0,
+    "quality_max": 5.0
+  },
+  "gate_floors": {
+    "min_warm_tg_tps": 26.2,
+    "min_pp_tps": 80.0,
+    "min_quality_score": 1.0,
+    "max_vram_mib": 5800,
+    "max_gpu_temp_c": 80
+  }
+}

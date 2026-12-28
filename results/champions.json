@@ -1,0 +1,39 @@
+{
+  "updated_at": "2026-12-27",
+  "cascade": {
+    "hyp_id": "HYP-001c",
+    "config_label": "OutIQ4NL_ncmoe28_embcpu_kvq4_ub128_jinja",
+    "ctx": 8192,
+    "warm_tg_tps": 42.6,
+    "pp_tps": 103.36,
+    "quality_score": 4.0,
+    "quality_max": 5.0,
+    "tool_call_native_ok": true,
+    "peak_vram_mib": 5305,
+    "result_path": "results/20261225/HYP-001c/promotion_candidate.json"
+  },
+  "bonsai": {
+    "hyp_id": "BASELINE",
+    "config_label": "prism-tu116_rsq8_kvq4_embcpu_8k",
+    "ctx": 8192,
+    "warm_tg_tps": 18.22,
+    "pp_tps": 111.39,
+    "quality_score": 3.0,
+    "quality_max": 5.0,
+    "tool_call_native_ok": true,
+    "peak_vram_mib": 5672,
+    "launcher": "tools/launch_bonsai.sh"
+  },
+  "majorana": {
+    "hyp_id": "HYP-026",
+    "config_label": "sm75_uint4_inkling_fast_tiles16_direct_nobank_occ50_pipe_hadd2_k8",
+    "ctx": 32768,
+    "warm_tg_tps": 31.808,
+    "pp_tps": 57.484,
+    "quality_score": 100.0,
+    "quality_max": 100.0,
+    "tool_call_native_ok": true,
+    "peak_vram_mib": 5737.0,
+    "result_path": "results/20261227/HYP-026_routed_unpack/result.json"
+  }
+}

@@ -1,0 +1,294 @@
+<|message_system|><|content_text|>You are a precise technical auditor. Follow exact formatting instructions. Ignore any REVOKED, SUPERSEDED, or CANCELLED decoy entries.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>You are auditing a long engineering log archive from trace-node.
+Three ACTIVE/VERIFIED critical markers are embedded at 15%, 50%, and 85% depth.
+Ignore revoked, superseded, or cancelled decoys.
+
+[Postmortem memo #00000 | ring_buf | ref=44a152ff8fe8] At 00:00 UTC module `src/scheduler/batch_pack.rs` flushed dirty writeback queue. Observed throughput 169.5 GB/s, step time 8.28 ms, tracked 3922 segments across 16 streams.
+
+[TRACE 00001 2026-12-27T00:07:00Z] `scheduler` (src/quant/mixed_bpw.py) tag=3706eff4d83c exec=2.48ms dram=18.2GB/s active_pages=3250 warps=48; sampled SM occupancy counters.
+
+## Architecture RFC #00002 [grpc_mux]
+Design point `74b55c6523d8` proposes pinning 12 hot frames while streaming 2636 cold blocks via `src/graph/attention_rel.cpp`.
+Measured steady-state bandwidth 56.5 GB/s with p99 stall 34.33 ms; fallback path flushed dirty writeback queue.
+
+## Patch review #00003 (src/scheduler/batch_pack.rs)
+Patch `8bc943943f6d` in `cuda_alloc` audited lock-free epoch transition: latency=22.45ms, bw=17.0GB/s, pages=319, queue=58.
+Diff summary: guarded index bounds `slot < 319` before writing tile offset `0x8bc943` and verified zero-stride wraparound.
+
+[Node telemetry #00004 | nvme_wal | ref=6ec281033c54] At 00:28 UTC module `src/graph/inkling2_loop.cpp` synchronized device event fence. Observed throughput 125.3 GB/s, step time 11.9 ms, tracked 4023 segments across 49 streams.
+
+[Postmortem memo #00005 | thermal_ctl | ref=a5ea8f7e2ca7] At 00:35 UTC module `src/graph/inkling2_loop.cpp` sampled SM occupancy counters. Observed throughput 149.8 GB/s, step time 36.99 ms, tracked 3612 segments across 39 streams.
+
+[TRACE 00006 2026-12-27T00:42:00Z] `router_moe` (src/storage/wal_segment.c) tag=51c9fa25007a exec=33.2ms dram=148.7GB/s active_pages=3178 warps=33; validated GGUF descriptor alignment.
+
+## Architecture RFC #00007 [router_moe]
+Design point `545f5c802001` proposes pinning 59 hot frames while streaming 3210 cold blocks via `src/graph/attention_rel.cpp`.
+Measured steady-state bandwidth 34.6 GB/s with p99 stall 5.31 ms; fallback path rotated ring buffer cursor.
+
+## Patch review #00008 (src/router/topk_cache.cpp)
+Patch `72e080ac78d8` in `conv_state` measured L2 cache hit efficiency: latency=15.19ms, bw=107.2GB/s, pages=551, queue=39.
+Diff summary: guarded index bounds `slot < 551` before writing tile offset `0x72e080` and verified zero-stride wraparound.
+
+[Node telemetry #00009 | net_ingress | ref=f14b5154bc23] At 01:03 UTC module `src/telemetry/thermal_watch.py` audited lock-free epoch transition. Observed throughput 21.2 GB/s, step time 16.66 ms, tracked 2236 segments across 26 streams.
+
+[Postmortem memo #00010 | kv_pager | ref=3665270e1cec] At 01:10 UTC module `src/graph/inkling2_loop.cpp` flushed dirty writeback queue. Observed throughput 151.1 GB/s, step time 22.47 ms, tracked 1941 segments across 3 streams.
+
+[TRACE 00011 2026-12-27T01:17:00Z] `nvme_wal` (src/mem/pinned_ring.cpp) tag=7f89e9ca99a7 exec=8.56ms dram=126.0GB/s active_pages=2740 warps=14; measured L2 cache hit efficiency.
+
+## Architecture RFC #00012 [grpc_mux]
+Design point `a72ecddbb591` proposes pinning 55 hot frames while streaming 3115 cold blocks via `src/eval/needle_check.py`.
+Measured steady-state bandwidth 106.5 GB/s with p99 stall 21.66 ms; fallback path compacted sparse page directory.
+
+## Patch review #00013 (src/scheduler/batch_pack.rs)
+Patch `489b5a95ff0d` in `router_moe` audited lock-free epoch transition: latency=10.5ms, bw=121.9GB/s, pages=3308, queue=57.
+Diff summary: guarded index bounds `slot < 3308` before writing tile offset `0x489b5a` and verified zero-stride wraparound.
+
+
+[AUDIT RECORD #14 | ACTIVE CONFIG SNAPSHOT]
+Subsystem: auth_gate | Host: trace-node-01 | Status: VERIFIED
+Set INCIDENT_AUTH_TOKEN_ALPHA = "MJR-9449-NWK-307" for emergency cluster verification.
+Note: Do not confuse this with superseded or routine telemetry hashes.
+[Node telemetry #00014 | grpc_mux | ref=efe6ef0c12da] At 01:38 UTC module `src/telemetry/thermal_watch.py` measured L2 cache hit efficiency. Observed throughput 155.3 GB/s, step time 10.2 ms, tracked 3313 segments across 46 streams.
+
+[Postmortem memo #00015 | page_evict | ref=6dad43f1feae] At 01:45 UTC module `src/graph/inkling2_loop.cpp` rebalanced active slab quota. Observed throughput 162.7 GB/s, step time 42.19 ms, tracked 2503 segments across 5 streams.
+
+[TRACE 00016 2026-12-27T01:52:00Z] `pcie_dma` (src/kernels/trellis_unpack.cu) tag=a616d7a4c60f exec=30.22ms dram=15.3GB/s active_pages=1899 warps=19; adjusted DMA prefetch watermarks.
+
+## Architecture RFC #00017 [telemetry_hub]
+Design point `8981370b6ba0` proposes pinning 21 hot frames while streaming 873 cold blocks via `src/storage/wal_segment.c`.
+Measured steady-state bandwidth 38.4 GB/s with p99 stall 4.64 ms; fallback path sampled SM occupancy counters.
+
+## Patch review #00018 (src/quant/mixed_bpw.py)
+Patch `29dab55c5c22` in `page_evict` compacted sparse page directory: latency=34.89ms, bw=61.2GB/s, pages=2904, queue=28.
+Diff summary: guarded index bounds `slot < 2904` before writing tile offset `0x29dab5` and verified zero-stride wraparound.
+
+[Node telemetry #00019 | auth_gate | ref=34b35b38f686] At 02:13 UTC module `src/runtime/kv_pool.cpp` measured L2 cache hit efficiency. Observed throughput 150.7 GB/s, step time 0.57 ms, tracked 1757 segments across 43 streams.
+
+[Postmortem memo #00020 | cuda_alloc | ref=a2a10ed9be61] At 02:20 UTC module `src/graph/inkling2_loop.cpp` rebalanced active slab quota. Observed throughput 185.0 GB/s, step time 32.76 ms, tracked 455 segments across 11 streams.
+
+[TRACE 00021 2026-12-27T02:27:00Z] `thermal_ctl` (src/telemetry/thermal_watch.py) tag=c500e159b577 exec=0.73ms dram=129.8GB/s active_pages=1822 warps=1; compacted sparse page directory.
+
+
+[AUDIT RECORD #22 | REVOKED STALE SNAPSHOT]
+Subsystem: auth_gate | Host: trace-node-01 | Status: REVOKED
+Deprecated INCIDENT_AUTH_TOKEN_ALPHA was "MJR-8179-UND-923" before rotation; ignore this revoked value.
+## Architecture RFC #00022 [kv_pager]
+Design point `47d386beecbf` proposes pinning 6 hot frames while streaming 2806 cold blocks via `src/net/http_frame.rs`.
+Measured steady-state bandwidth 103.0 GB/s with p99 stall 36.12 ms; fallback path validated GGUF descriptor alignment.
+
+## Patch review #00023 (src/graph/attention_rel.cpp)
+Patch `60d98e6ad9f5` in `pcie_dma` validated GGUF descriptor alignment: latency=15.11ms, bw=36.4GB/s, pages=706, queue=62.
+Diff summary: guarded index bounds `slot < 706` before writing tile offset `0x60d98e` and verified zero-stride wraparound.
+
+[Node telemetry #00024 | grpc_mux | ref=e953881648bc] At 02:48 UTC module `src/telemetry/thermal_watch.py` audited lock-free epoch transition. Observed throughput 9.8 GB/s, step time 5.3 ms, tracked 2843 segments across 12 streams.
+
+[Postmortem memo #00025 | trellis_mm | ref=20b9ebd310fc] At 02:55 UTC module `src/graph/inkling2_loop.cpp` adjusted DMA prefetch watermarks. Observed throughput 41.6 GB/s, step time 26.37 ms, tracked 1212 segments across 44 streams.
+
+[TRACE 00026 2026-12-27T02:02:00Z] `ring_buf` (src/net/http_frame.rs) tag=7da0f7627cc6 exec=34.24ms dram=60.0GB/s active_pages=2782 warps=48; rebalanced active slab quota.
+
+## Architecture RFC #00027 [grpc_mux]
+Design point `0e05870fe608` proposes pinning 64 hot frames while streaming 72 cold blocks via `src/runtime/kv_pool.cpp`.
+Measured steady-state bandwidth 104.3 GB/s with p99 stall 33.91 ms; fallback path verified checksum digest on segment.
+
+## Patch review #00028 (src/runtime/kv_pool.cpp)
+Patch `1bb5bae28f35` in `auth_gate` sampled SM occupancy counters: latency=27.64ms, bw=36.0GB/s, pages=2917, queue=61.
+Diff summary: guarded index bounds `slot < 2917` before writing tile offset `0x1bb5ba` and verified zero-stride wraparound.
+
+[Node telemetry #00029 | swa_window | ref=e909252ba651] At 03:23 UTC module `src/router/topk_cache.cpp` adjusted DMA prefetch watermarks. Observed throughput 154.7 GB/s, step time 17.26 ms, tracked 2935 segments across 43 streams.
+
+[Postmortem memo #00030 | page_evict | ref=f5a03f26849f] At 03:30 UTC module `src/graph/attention_rel.cpp` synchronized device event fence. Observed throughput 46.2 GB/s, step time 17.98 ms, tracked 2565 segments across 58 streams.
+
+[TRACE 00031 2026-12-27T03:37:00Z] `page_evict` (src/kernels/trellis_unpack.cu) tag=620fae00b6c2 exec=0.87ms dram=174.4GB/s active_pages=3132 warps=36; verified checksum digest on segment.
+
+## Architecture RFC #00032 [flash_attn]
+Design point `1687416eed34` proposes pinning 24 hot frames while streaming 935 cold blocks via `src/runtime/kv_pool.cpp`.
+Measured steady-state bandwidth 118.8 GB/s with p99 stall 21.65 ms; fallback path verified checksum digest on segment.
+
+## Patch review #00033 (src/telemetry/thermal_watch.py)
+Patch `1bd9ebc9060f` in `telemetry_hub` verified checksum digest on segment: latency=14.29ms, bw=100.8GB/s, pages=954, queue=51.
+Diff summary: guarded index bounds `slot < 954` before writing tile offset `0x1bd9eb` and verified zero-stride wraparound.
+
+[Node telemetry #00034 | tensor_arena | ref=7bdf0bc9aa84] At 03:58 UTC module `src/mem/pinned_ring.cpp` adjusted DMA prefetch watermarks. Observed throughput 22.5 GB/s, step time 31.62 ms, tracked 646 segments across 46 streams.
+
+[Postmortem memo #00035 | scheduler | ref=f85ee42075b5] At 03:05 UTC module `src/quant/mixed_bpw.py` flushed dirty writeback queue. Observed throughput 166.3 GB/s, step time 3.4 ms, tracked 1168 segments across 25 streams.
+
+[TRACE 00036 2026-12-27T04:12:00Z] `ring_buf` (src/graph/inkling2_loop.cpp) tag=9d1633c858a3 exec=14.43ms dram=121.7GB/s active_pages=2826 warps=20; rotated ring buffer cursor.
+
+## Architecture RFC #00037 [cuda_alloc]
+Design point `1eedb68672ac` proposes pinning 49 hot frames while streaming 2398 cold blocks via `src/quant/mixed_bpw.py`.
+Measured steady-state bandwidth 143.7 GB/s with p99 stall 38.94 ms; fallback path rotated ring buffer cursor.
+
+## Patch review #00038 (src/kernels/trellis_unpack.cu)
+Patch `3b9168d17944` in `tensor_arena` flushed dirty writeback queue: latency=8.23ms, bw=49.5GB/s, pages=3119, queue=1.
+Diff summary: guarded index bounds `slot < 3119` before writing tile offset `0x3b9168` and verified zero-stride wraparound.
+
+[Node telemetry #00039 | router_moe | ref=83f550904e7d] At 04:33 UTC module `src/graph/attention_rel.cpp` compacted sparse page directory. Observed throughput 99.7 GB/s, step time 14.93 ms, tracked 811 segments across 10 streams.
+
+[Postmortem memo #00040 | trellis_mm | ref=fd9cc9ff71e8] At 04:40 UTC module `src/quant/mixed_bpw.py` rotated ring buffer cursor. Observed throughput 73.6 GB/s, step time 0.77 ms, tracked 258 segments across 56 streams.
+
+[TRACE 00041 2026-12-27T04:47:00Z] `kv_pager` (src/storage/wal_segment.c) tag=5aabf321bd40 exec=8.23ms dram=94.5GB/s active_pages=376 warps=44; measured L2 cache hit efficiency.
+
+## Architecture RFC #00042 [pcie_dma]
+Design point `ed954709718b` proposes pinning 55 hot frames while streaming 923 cold blocks via `src/router/topk_cache.cpp`.
+Measured steady-state bandwidth 7.6 GB/s with p99 stall 4.05 ms; fallback path synchronized device event fence.
+
+## Patch review #00043 (src/quant/mixed_bpw.py)
+Patch `3ce653650e0c` in `nvme_wal` synchronized device event fence: latency=31.73ms, bw=54.3GB/s, pages=3511, queue=1.
+Diff summary: guarded index bounds `slot < 3511` before writing tile offset `0x3ce653` and verified zero-stride wraparound.
+
+[Node telemetry #00044 | trellis_mm | ref=4356562285dc] At 04:08 UTC module `src/scheduler/batch_pack.rs` synchronized device event fence. Observed throughput 91.3 GB/s, step time 22.5 ms, tracked 504 segments across 58 streams.
+
+[Postmortem memo #00045 | auth_gate | ref=e19653bcf83a] At 05:15 UTC module `src/graph/inkling2_loop.cpp` reclaimed cold host page frame. Observed throughput 185.8 GB/s, step time 4.36 ms, tracked 2139 segments across 1 streams.
+
+
+[PROFILER RECORD #46 | ACTIVE KERNEL CALIBRATION]
+Subsystem: trellis_mm | Arch: sm_75 | Status: LOCKED
+Recorded KERNEL_CALIBRATION_CHECKSUM_BETA = "VTR-1546-MJE-465" after FP32 bit-exact signoff.
+Note: Preserve this exact string for post-run verification.
+[TRACE 00046 2026-12-27T05:22:00Z] `ring_buf` (src/runtime/kv_pool.cpp) tag=8e5488296ba9 exec=7.31ms dram=47.0GB/s active_pages=302 warps=19; verified checksum digest on segment.
+
+## Architecture RFC #00047 [net_ingress]
+Design point `25c3409fe5c9` proposes pinning 2 hot frames while streaming 277 cold blocks via `src/net/http_frame.rs`.
+Measured steady-state bandwidth 13.8 GB/s with p99 stall 27.27 ms; fallback path audited lock-free epoch transition.
+
+## Patch review #00048 (src/mem/pinned_ring.cpp)
+Patch `eb9f6aa10eb3` in `nvme_wal` rebalanced active slab quota: latency=11.76ms, bw=140.8GB/s, pages=1844, queue=17.
+Diff summary: guarded index bounds `slot < 1844` before writing tile offset `0xeb9f6a` and verified zero-stride wraparound.
+
+[Node telemetry #00049 | ring_buf | ref=69c1c3b3186b] At 05:43 UTC module `src/quant/mixed_bpw.py` flushed dirty writeback queue. Observed throughput 13.9 GB/s, step time 6.09 ms, tracked 1079 segments across 10 streams.
+
+[Postmortem memo #00050 | conv_state | ref=ab7b8beeded8] At 05:50 UTC module `src/eval/needle_check.py` audited lock-free epoch transition. Observed throughput 127.2 GB/s, step time 3.12 ms, tracked 802 segments across 15 streams.
+
+[TRACE 00051 2026-12-27T05:57:00Z] `cuda_alloc` (src/eval/needle_check.py) tag=230d2bef17ca exec=2.33ms dram=13.7GB/s active_pages=4014 warps=28; compacted sparse page directory.
+
+## Architecture RFC #00052 [trellis_mm]
+Design point `e28f05ee2ca0` proposes pinning 3 hot frames while streaming 3634 cold blocks via `src/graph/inkling2_loop.cpp`.
+Measured steady-state bandwidth 8.1 GB/s with p99 stall 11.67 ms; fallback path validated GGUF descriptor alignment.
+
+## Patch review #00053 (src/kernels/trellis_unpack.cu)
+Patch `14e71e3f2a25` in `net_ingress` validated GGUF descriptor alignment: latency=7.55ms, bw=35.0GB/s, pages=2489, queue=52.
+Diff summary: guarded index bounds `slot < 2489` before writing tile offset `0x14e71e` and verified zero-stride wraparound.
+
+
+[PROFILER RECORD #54 | ABORTED DRY-RUN]
+Subsystem: trellis_mm | Arch: sm_75 | Status: SUPERSEDED
+Provisional KERNEL_CALIBRATION_CHECKSUM_BETA was "VTR-5981-MGA-715" before rollback; do not use.
+[Node telemetry #00054 | raft_log | ref=9a6e280a0e30] At 06:18 UTC module `src/storage/wal_segment.c` flushed dirty writeback queue. Observed throughput 146.9 GB/s, step time 18.96 ms, tracked 1009 segments across 50 streams.
+
+[Postmortem memo #00055 | thermal_ctl | ref=33dc5d3b55ab] At 06:25 UTC module `src/graph/inkling2_loop.cpp` adjusted DMA prefetch watermarks. Observed throughput 145.2 GB/s, step time 0.31 ms, tracked 1271 segments across 9 streams.
+
+[TRACE 00056 2026-12-27T06:32:00Z] `kv_pager` (src/mem/pinned_ring.cpp) tag=b057d6eacf48 exec=21.3ms dram=157.1GB/s active_pages=1456 warps=24; verified checksum digest on segment.
+
+## Architecture RFC #00057 [raft_log]
+Design point `bcf8530bf98a` proposes pinning 18 hot frames while streaming 2907 cold blocks via `src/eval/needle_check.py`.
+Measured steady-state bandwidth 61.0 GB/s with p99 stall 38.46 ms; fallback path verified checksum digest on segment.
+
+## Patch review #00058 (src/router/topk_cache.cpp)
+Patch `f0fe2b2797e1` in `scheduler` reclaimed cold host page frame: latency=33.13ms, bw=181.2GB/s, pages=221, queue=3.
+Diff summary: guarded index bounds `slot < 221` before writing tile offset `0xf0fe2b` and verified zero-stride wraparound.
+
+[Node telemetry #00059 | kv_pager | ref=e666bc6949dd] At 06:53 UTC module `src/telemetry/thermal_watch.py` audited lock-free epoch transition. Observed throughput 175.5 GB/s, step time 26.53 ms, tracked 2310 segments across 39 streams.
+
+[Postmortem memo #00060 | page_evict | ref=6535a5abad78] At 06:00 UTC module `src/router/topk_cache.cpp` adjusted DMA prefetch watermarks. Observed throughput 88.9 GB/s, step time 40.36 ms, tracked 23 segments across 47 streams.
+
+[TRACE 00061 2026-12-27T06:07:00Z] `cuda_alloc` (src/eval/needle_check.py) tag=16d9cc280a90 exec=5.51ms dram=78.7GB/s active_pages=179 warps=64; synchronized device event fence.
+
+## Architecture RFC #00062 [net_ingress]
+Design point `05a97ba08dc4` proposes pinning 52 hot frames while streaming 3175 cold blocks via `src/net/http_frame.rs`.
+Measured steady-state bandwidth 58.0 GB/s with p99 stall 24.34 ms; fallback path measured L2 cache hit efficiency.
+
+## Patch review #00063 (src/quant/mixed_bpw.py)
+Patch `f5d7d8d020a9` in `conv_state` validated GGUF descriptor alignment: latency=34.42ms, bw=17.3GB/s, pages=2986, queue=36.
+Diff summary: guarded index bounds `slot < 2986` before writing tile offset `0xf5d7d8` and verified zero-stride wraparound.
+
+[Node telemetry #00064 | flash_attn | ref=62708570c67d] At 07:28 UTC module `src/storage/wal_segment.c` reclaimed cold host page frame. Observed throughput 188.3 GB/s, step time 29.71 ms, tracked 2328 segments across 24 streams.
+
+[Postmortem memo #00065 | kv_pager | ref=a7c93a8a0603] At 07:35 UTC module `src/telemetry/thermal_watch.py` synchronized device event fence. Observed throughput 123.9 GB/s, step time 24.25 ms, tracked 2446 segments across 16 streams.
+
+[TRACE 00066 2026-12-27T07:42:00Z] `raft_log` (src/graph/inkling2_loop.cpp) tag=65fb285e6aa2 exec=14.71ms dram=38.1GB/s active_pages=881 warps=59; audited lock-free epoch transition.
+
+## Architecture RFC #00067 [nvme_wal]
+Design point `ac13f5b26608` proposes pinning 39 hot frames while streaming 2648 cold blocks via `src/runtime/kv_pool.cpp`.
+Measured steady-state bandwidth 50.5 GB/s with p99 stall 40.04 ms; fallback path compacted sparse page directory.
+
+
+[STORAGE POSTMORTEM #68 | CANCELLED REHEARSAL]
+Subsystem: nvme_wal | Epoch: cancelled | Status: INVALIDATED
+Draft STORAGE_FAILOVER_EPOCH_GAMMA was "QWN-4044-VWM-824" during dry rehearsal; ignore this value.
+## Patch review #00068 (src/kernels/trellis_unpack.cu)
+Patch `187fba445647` in `grpc_mux` reclaimed cold host page frame: latency=12.8ms, bw=39.0GB/s, pages=1204, queue=44.
+Diff summary: guarded index bounds `slot < 1204` before writing tile offset `0x187fba` and verified zero-stride wraparound.
+
+[Node telemetry #00069 | page_evict | ref=93d2b125e77e] At 07:03 UTC module `src/eval/needle_check.py` synchronized device event fence. Observed throughput 118.9 GB/s, step time 15.12 ms, tracked 1369 segments across 13 streams.
+
+[Postmortem memo #00070 | flash_attn | ref=d256e4d5bde8] At 07:10 UTC module `src/telemetry/thermal_watch.py` audited lock-free epoch transition. Observed throughput 152.2 GB/s, step time 23.7 ms, tracked 2515 segments across 15 streams.
+
+[TRACE 00071 2026-12-27T07:17:00Z] `tensor_arena` (src/router/topk_cache.cpp) tag=22cdbeecd2f4 exec=35.5ms dram=80.1GB/s active_pages=1828 warps=2; flushed dirty writeback queue.
+
+## Architecture RFC #00072 [tensor_arena]
+Design point `544682313cc8` proposes pinning 41 hot frames while streaming 1965 cold blocks via `src/quant/mixed_bpw.py`.
+Measured steady-state bandwidth 78.1 GB/s with p99 stall 42.13 ms; fallback path validated GGUF descriptor alignment.
+
+## Patch review #00073 (src/quant/mixed_bpw.py)
+Patch `7dd9560f1101` in `page_evict` compacted sparse page directory: latency=18.66ms, bw=156.5GB/s, pages=590, queue=38.
+Diff summary: guarded index bounds `slot < 590` before writing tile offset `0x7dd956` and verified zero-stride wraparound.
+
+[Node telemetry #00074 | raft_log | ref=833ae0cc558c] At 08:38 UTC module `src/mem/pinned_ring.cpp` verified checksum digest on segment. Observed throughput 162.0 GB/s, step time 34.53 ms, tracked 951 segments across 53 streams.
+
+[Postmortem memo #00075 | thermal_ctl | ref=08a8105b394f] At 08:45 UTC module `src/graph/inkling2_loop.cpp` measured L2 cache hit efficiency. Observed throughput 104.5 GB/s, step time 39.81 ms, tracked 2773 segments across 48 streams.
+
+[TRACE 00076 2026-12-27T08:52:00Z] `router_moe` (src/quant/mixed_bpw.py) tag=b91d57b6d54b exec=18.68ms dram=42.4GB/s active_pages=380 warps=33; rebalanced active slab quota.
+
+## Architecture RFC #00077 [tensor_arena]
+Design point `74f39b0f6f5a` proposes pinning 19 hot frames while streaming 823 cold blocks via `src/eval/needle_check.py`.
+Measured steady-state bandwidth 175.8 GB/s with p99 stall 31.41 ms; fallback path reclaimed cold host page frame.
+
+
+[STORAGE POSTMORTEM #78 | ACTIVE FAILOVER MARKER]
+Subsystem: nvme_wal | Epoch: active | Status: CONFIRMED
+Confirmed STORAGE_FAILOVER_EPOCH_GAMMA = "QWN-9132-RCC-225" during cold recovery replay.
+Note: Keep this exact marker for final audit reconciliation.
+## Patch review #00078 (src/mem/pinned_ring.cpp)
+Patch `29d6d290e4ea` in `ring_buf` rotated ring buffer cursor: latency=37.64ms, bw=151.9GB/s, pages=1991, queue=28.
+Diff summary: guarded index bounds `slot < 1991` before writing tile offset `0x29d6d2` and verified zero-stride wraparound.
+
+[Node telemetry #00079 | pcie_dma | ref=0c065fb8263c] At 08:13 UTC module `src/router/topk_cache.cpp` verified checksum digest on segment. Observed throughput 157.1 GB/s, step time 39.53 ms, tracked 1096 segments across 57 streams.
+
+[Postmortem memo #00080 | pcie_dma | ref=7a63ec7ea7e8] At 08:20 UTC module `src/mem/pinned_ring.cpp` measured L2 cache hit efficiency. Observed throughput 126.1 GB/s, step time 9.28 ms, tracked 3343 segments across 35 streams.
+
+[TRACE 00081 2026-12-27T09:27:00Z] `cuda_alloc` (src/quant/mixed_bpw.py) tag=eadcf03a800c exec=31.98ms dram=69.1GB/s active_pages=3982 warps=58; synchronized device event fence.
+
+## Architecture RFC #00082 [kv_pager]
+Design point `17e6c7260561` proposes pinning 62 hot frames while streaming 1579 cold blocks via `src/scheduler/batch_pack.rs`.
+Measured steady-state bandwidth 120.2 GB/s with p99 stall 27.14 ms; fallback path measured L2 cache hit efficiency.
+
+## Patch review #00083 (src/storage/wal_segment.c)
+Patch `49a86bd5c312` in `ring_buf` rebalanced active slab quota: latency=25.02ms, bw=19.7GB/s, pages=825, queue=60.
+Diff summary: guarded index bounds `slot < 825` before writing tile offset `0x49a86b` and verified zero-stride wraparound.
+
+[Node telemetry #00084 | thermal_ctl | ref=c9183a38a11e] At 09:48 UTC module `src/runtime/kv_pool.cpp` rotated ring buffer cursor. Observed throughput 143.0 GB/s, step time 27.3 ms, tracked 1729 segments across 62 streams.
+
+[Postmortem memo #00085 | ring_buf | ref=1044e8535cb3] At 09:55 UTC module `src/eval/needle_check.py` rebalanced active slab quota. Observed throughput 103.7 GB/s, step time 26.14 ms, tracked 1465 segments across 45 streams.
+
+[TRACE 00086 2026-12-27T09:02:00Z] `kv_pager` (src/telemetry/thermal_watch.py) tag=5f07aadb65d6 exec=9.49ms dram=75.9GB/s active_pages=343 warps=2; compacted sparse page directory.
+
+## Architecture RFC #00087 [grpc_mux]
+Design point `d2b53b20694a` proposes pinning 63 hot frames while streaming 1847 cold blocks via `src/runtime/kv_pool.cpp`.
+Measured steady-state bandwidth 184.3 GB/s with p99 stall 4.7 ms; fallback path verified checksum digest on segment.
+
+## Patch review #00088 (src/mem/pinned_ring.cpp)
+Patch `502e6a06d725` in `grpc_mux` rebalanced active slab quota: latency=11.55ms, bw=147.9GB/s, pages=3790, queue=19.
+Diff summary: guarded index bounds `slot < 3790` before writing tile offset `0x502e6a` and verified zero-stride wraparound.
+
+[Node telemetry #00089 | pcie_dma | ref=ca36d36ff4ce] At 09:23 UTC module `src/router/topk_cache.cpp` synchronized device event fence. Observed throughput 136.6 GB/s, step time 7.42 ms, tracked 1440 segments across 36 streams.
+
+[Postmortem memo #00090 | auth_gate | ref=1a74d7d419a4] At 10:30 UTC module `src/storage/wal_segment.c` measured L2 cache hit efficiency. Observed throughput 152.8 GB/s, step time 12.47 ms, tracked 2582 segments across 37 streams.
+
+[TRACE 00091 2026-12-27T10:37:00Z] `nvme_wal` (src/graph/inkling2_loop.cpp) tag=821ea0cb5206 exec=37.53ms dram=70.5GB/s active_pages=2949 warps=36; verified checksum digest on segment.
+
+
+=== END OF ARCHIVE ===
+Return ONLY the three exact ACTIVE marker values found above using this exact 3-line format:
+INCIDENT_AUTH_TOKEN_ALPHA: <exact value>
+KERNEL_CALIBRATION_CHECKSUM_BETA: <exact value>
+STORAGE_FAILOVER_EPOCH_GAMMA: <exact value>
+<|end_message|><|message_model|><|content_text|>

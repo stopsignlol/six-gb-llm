@@ -1,0 +1,377 @@
+{
+  "hypothesis_id": "HYP-036",
+  "model": "majorana",
+  "timestamp_utc": "2026-12-28T04:59:49.656089+00:00",
+  "seed": 20261229,
+  "decoys_enabled": true,
+  "elapsed_s": 1414.25,
+  "needles": [
+    {
+      "id": "ALPHA",
+      "depth": 0.15,
+      "active": "MJR-9449-NWK-307",
+      "decoy": "MJR-8179-UND-923"
+    },
+    {
+      "id": "BETA",
+      "depth": 0.5,
+      "active": "VTR-1546-MJE-465",
+      "decoy": "VTR-5981-MGA-715"
+    },
+    {
+      "id": "GAMMA",
+      "depth": 0.85,
+      "active": "QWN-9132-RCC-225",
+      "decoy": "QWN-4044-VWM-824"
+    }
+  ],
+  "configs": [
+    {
+      "config": "dense_dense",
+      "kv_mode": "FP32",
+      "sparse_prefill": false,
+      "sparse_decode": false,
+      "use_hier": false,
+      "top_k": 0,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.882313,
+      "ppl": 2.4165,
+      "attn_cos_sim": 1.0,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 0.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9449-NWK-307\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MJE-465\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9132-RCC-225",
+      "paired_exact_hits": 3,
+      "value_present_hits": 3,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9449-NWK-307",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MJE-465",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9132-RCC-225",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": 0.0
+    },
+    {
+      "config": "dense_sparse_fp16_k24",
+      "kv_mode": "FP32",
+      "sparse_prefill": false,
+      "sparse_decode": true,
+      "use_hier": true,
+      "top_k": 24,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.778218,
+      "ppl": 2.1776,
+      "attn_cos_sim": 0.946797,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 0.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9449-NWK-307\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MJE-465\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9132-RCC-225",
+      "paired_exact_hits": 3,
+      "value_present_hits": 3,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9449-NWK-307",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MJE-465",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9132-RCC-225",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": -0.104095
+    },
+    {
+      "config": "dense_sparse_q4raw_k24",
+      "kv_mode": "Q4_RAW",
+      "sparse_prefill": false,
+      "sparse_decode": true,
+      "use_hier": true,
+      "top_k": 24,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.743951,
+      "ppl": 2.1042,
+      "attn_cos_sim": 0.94663,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 0.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9449-NWK-307\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MJE-465\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9132-RCC-225",
+      "paired_exact_hits": 3,
+      "value_present_hits": 3,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9449-NWK-307",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MJE-465",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9132-RCC-225",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": -0.138362
+    },
+    {
+      "config": "dense_sparse_q4fwht_k24",
+      "kv_mode": "Q4_FWHT",
+      "sparse_prefill": false,
+      "sparse_decode": true,
+      "use_hier": true,
+      "top_k": 24,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.77315,
+      "ppl": 2.1666,
+      "attn_cos_sim": 0.941055,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 0.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9449-NWK-307\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MJE-465\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9132-RCC-225",
+      "paired_exact_hits": 3,
+      "value_present_hits": 3,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9449-NWK-307",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MJE-465",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9132-RCC-225",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": -0.109163
+    },
+    {
+      "config": "sparse_dense_q4fwht_k24",
+      "kv_mode": "Q4_FWHT",
+      "sparse_prefill": true,
+      "sparse_decode": false,
+      "use_hier": true,
+      "top_k": 24,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.833483,
+      "ppl": 2.3013,
+      "attn_cos_sim": 0.965009,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 26.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9449-NWK-307\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MJE-465\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9132-RCC-225",
+      "paired_exact_hits": 3,
+      "value_present_hits": 3,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9449-NWK-307",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MJE-465",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9132-RCC-225",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": -0.04883
+    },
+    {
+      "config": "sparse_sparse_q4fwht_k24",
+      "kv_mode": "Q4_FWHT",
+      "sparse_prefill": true,
+      "sparse_decode": true,
+      "use_hier": true,
+      "top_k": 24,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.931958,
+      "ppl": 2.5395,
+      "attn_cos_sim": 0.941401,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 26.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9449-NWK-307\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MKA-E2A\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9132-RCC-225",
+      "paired_exact_hits": 2,
+      "value_present_hits": 2,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9449-NWK-307",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MKA-E2A",
+          "paired_exact_match": false,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9132-RCC-225",
+          "paired_exact_match": true,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": 0.049645
+    },
+    {
+      "config": "sparse_sparse_q4fwht_hard24",
+      "kv_mode": "Q4_FWHT",
+      "sparse_prefill": true,
+      "sparse_decode": true,
+      "use_hier": false,
+      "top_k": 24,
+      "prompt_tokens": 8482,
+      "tf_tokens": 98,
+      "mean_nll": 0.9503,
+      "ppl": 2.5865,
+      "attn_cos_sim": 0.96174,
+      "q4_bound_violation_rate": 0.0,
+      "avg_prefill_pages": 26.0,
+      "gen_text": "INCIDENT_AUTH_TOKEN_ALPHA: MJR-9447-QNZ-K7X\nKERNEL_CALIBRATION_CHECKSUM_BETA: VTR-1546-MNP-Q7R\nSTORAGE_FAILOVER_EPOCH_GAMMA: QWN-9137-RCC-225",
+      "paired_exact_hits": 0,
+      "value_present_hits": 0,
+      "decoy_false_hits": 0,
+      "needle_detail": [
+        {
+          "id": "ALPHA",
+          "depth": 0.15,
+          "key": "INCIDENT_AUTH_TOKEN_ALPHA",
+          "expected": "MJR-9449-NWK-307",
+          "parsed_value": "MJR-9447-QNZ-K7X",
+          "paired_exact_match": false,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "BETA",
+          "depth": 0.5,
+          "key": "KERNEL_CALIBRATION_CHECKSUM_BETA",
+          "expected": "VTR-1546-MJE-465",
+          "parsed_value": "VTR-1546-MNP-Q7R",
+          "paired_exact_match": false,
+          "value_present_but_unpaired": false
+        },
+        {
+          "id": "GAMMA",
+          "depth": 0.85,
+          "key": "STORAGE_FAILOVER_EPOCH_GAMMA",
+          "expected": "QWN-9132-RCC-225",
+          "parsed_value": "QWN-9137-RCC-225",
+          "paired_exact_match": false,
+          "value_present_but_unpaired": false
+        }
+      ],
+      "delta_nll_vs_dense_dense": 0.067987
+    }
+  ],
+  "end_temps": {
+    "gpu_c": 58.0,
+    "cpu_c": 70.0
+  }
+}

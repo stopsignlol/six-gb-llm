@@ -1,0 +1,196 @@
+[
+  {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "filename": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "total_tensor_mib": 9289.81,
+    "categories": {
+      "attn_and_norms": {
+        "count": 574,
+        "params": 1681579904,
+        "mib": 1045.02,
+        "gb_decimal": 1.096,
+        "types": {
+          "Q8_0": 112,
+          "F32": 250,
+          "BF16": 22,
+          "Q4_K": 150,
+          "Q5_K": 40
+        }
+      },
+      "other": {
+        "count": 124,
+        "params": 137363456,
+        "mib": 88.69,
+        "gb_decimal": 0.093,
+        "types": {
+          "Q5_K": 120,
+          "Q4_K": 4
+        }
+      },
+      "output_head": {
+        "count": 1,
+        "params": 508559360,
+        "mib": 272.81,
+        "gb_decimal": 0.286,
+        "types": {
+          "Q4_K": 1
+        }
+      },
+      "ple_ngram": {
+        "count": 6,
+        "params": 21028864,
+        "mib": 40.16,
+        "gb_decimal": 0.042,
+        "types": {
+          "F16": 1,
+          "BF16": 2,
+          "F32": 3
+        }
+      },
+      "routed_experts": {
+        "count": 123,
+        "params": 33017561088,
+        "mib": 7488.0,
+        "gb_decimal": 7.852,
+        "types": {
+          "IQ1_S": 48,
+          "IQ1_M": 16,
+          "IQ2_XXS": 48,
+          "IQ2_XS": 8,
+          "Q4_K": 3
+        }
+      },
+      "router": {
+        "count": 82,
+        "params": 21579776,
+        "mib": 82.32,
+        "gb_decimal": 0.086,
+        "types": {
+          "F32": 82
+        }
+      },
+      "token_embd": {
+        "count": 1,
+        "params": 508559360,
+        "mib": 272.81,
+        "gb_decimal": 0.286,
+        "types": {
+          "IQ4_NL": 1
+        }
+      }
+    },
+    "n_tensors": 911,
+    "sample_ple_tensors": [
+      {
+        "name": "blk.1.ple_conv1d.weight",
+        "shape": [
+          4,
+          8192
+        ],
+        "type": "F16",
+        "mib": 0.06
+      },
+      {
+        "name": "blk.1.ple_key.weight",
+        "shape": [
+          2048,
+          8192
+        ],
+        "type": "BF16",
+        "mib": 32.0
+      },
+      {
+        "name": "blk.1.ple_norm_conv.weight",
+        "shape": [
+          8192
+        ],
+        "type": "F32",
+        "mib": 0.03
+      },
+      {
+        "name": "blk.1.ple_norm_key.weight",
+        "shape": [
+          8192
+        ],
+        "type": "F32",
+        "mib": 0.03
+      },
+      {
+        "name": "blk.1.ple_norm_query.weight",
+        "shape": [
+          8192
+        ],
+        "type": "F32",
+        "mib": 0.03
+      },
+      {
+        "name": "blk.1.ple_value.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "type": "BF16",
+        "mib": 8.0
+      }
+    ],
+    "header_bytes_fetched": 12582912
+  },
+  {
+    "repo": "piskle/Qwen4-35B-A3B-PLE-GGUF",
+    "filename": "Qwen4-35B-A3B-Q1_0-engram.gguf",
+    "total_tensor_mib": 2746.64,
+    "categories": {
+      "ple_ngram": {
+        "count": 1,
+        "params": 20480458752,
+        "mib": 2746.64,
+        "gb_decimal": 2.88,
+        "types": {
+          "Q1_0": 1
+        }
+      }
+    },
+    "n_tensors": 1,
+    "sample_ple_tensors": [
+      {
+        "name": "per_layer_token_embd.weight",
+        "shape": [
+          128,
+          160003584
+        ],
+        "type": "Q1_0",
+        "mib": 2746.64
+      }
+    ],
+    "header_bytes_fetched": 2097152
+  },
+  {
+    "repo": "piskle/Qwen4-35B-A3B-PLE-GGUF",
+    "filename": "Qwen4-35B-A3B-Q2_0-engram.gguf",
+    "total_tensor_mib": 5493.29,
+    "categories": {
+      "ple_ngram": {
+        "count": 1,
+        "params": 20480458752,
+        "mib": 5493.29,
+        "gb_decimal": 5.76,
+        "types": {
+          "Q2_0": 1
+        }
+      }
+    },
+    "n_tensors": 1,
+    "sample_ple_tensors": [
+      {
+        "name": "per_layer_token_embd.weight",
+        "shape": [
+          128,
+          160003584
+        ],
+        "type": "Q2_0",
+        "mib": 5493.29
+      }
+    ],
+    "header_bytes_fetched": 2097152
+  }
+]

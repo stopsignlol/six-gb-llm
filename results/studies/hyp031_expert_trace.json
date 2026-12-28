@@ -1,0 +1,411 @@
+{
+  "hyp_id": "HYP-031",
+  "model": "majorana",
+  "model_label": "majorana-1s",
+  "total_ffn_bytes": 4283301888,
+  "total_ffn_gb": 4.283,
+  "calib_tokens": 192,
+  "held_tokens": 192,
+  "held_expert_accesses": 73728,
+  "active_ffn_mb_per_token_raw": 656.62,
+  "locality": {
+    "loop_pass_0_to_1_overlap": 0.6348,
+    "loop_pass_1_to_2_overlap": 0.5966,
+    "loop_pass_0_to_2_overlap": 0.4991,
+    "token_t_to_t1_overlap": 0.4416,
+    "top_10pct_experts_share": 0.4436,
+    "top_20pct_experts_share": 0.6369,
+    "top_30pct_experts_share": 0.7598,
+    "top_50pct_experts_share": 0.9037
+  },
+  "replay_budgets": [
+    {
+      "cache_frac": 0.05,
+      "cache_mb_majorana": 214.2,
+      "static_hit_rate": 0.1575,
+      "static_miss_mb_per_tok": 538.37,
+      "lru_hit_rate": 0.3093,
+      "lru_miss_mb_per_tok": 437.18,
+      "oracle_hit_rate": 0.5731,
+      "oracle_miss_mb_per_tok": 255.03,
+      "oracle_pcie_ms_at_6440mbs": 39.6,
+      "lru_pcie_ms_at_6440mbs": 67.89,
+      "passes_64mb_halfstep_50tps": false,
+      "passes_128mb_hard_50tps": false
+    },
+    {
+      "cache_frac": 0.1,
+      "cache_mb_majorana": 428.3,
+      "static_hit_rate": 0.2594,
+      "static_miss_mb_per_tok": 462.02,
+      "lru_hit_rate": 0.5385,
+      "lru_miss_mb_per_tok": 281.11,
+      "oracle_hit_rate": 0.7505,
+      "oracle_miss_mb_per_tok": 140.55,
+      "oracle_pcie_ms_at_6440mbs": 21.82,
+      "lru_pcie_ms_at_6440mbs": 43.65,
+      "passes_64mb_halfstep_50tps": false,
+      "passes_128mb_hard_50tps": false
+    },
+    {
+      "cache_frac": 0.15,
+      "cache_mb_majorana": 642.5,
+      "static_hit_rate": 0.3397,
+      "static_miss_mb_per_tok": 406.46,
+      "lru_hit_rate": 0.6895,
+      "lru_miss_mb_per_tok": 179.5,
+      "oracle_hit_rate": 0.8238,
+      "oracle_miss_mb_per_tok": 97.01,
+      "oracle_pcie_ms_at_6440mbs": 15.06,
+      "lru_pcie_ms_at_6440mbs": 27.87,
+      "passes_64mb_halfstep_50tps": false,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.2,
+      "cache_mb_majorana": 856.7,
+      "static_hit_rate": 0.4126,
+      "static_miss_mb_per_tok": 360.37,
+      "lru_hit_rate": 0.761,
+      "lru_miss_mb_per_tok": 134.4,
+      "oracle_hit_rate": 0.8677,
+      "oracle_miss_mb_per_tok": 71.93,
+      "oracle_pcie_ms_at_6440mbs": 11.17,
+      "lru_pcie_ms_at_6440mbs": 20.87,
+      "passes_64mb_halfstep_50tps": false,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.25,
+      "cache_mb_majorana": 1070.8,
+      "static_hit_rate": 0.473,
+      "static_miss_mb_per_tok": 319.05,
+      "lru_hit_rate": 0.8048,
+      "lru_miss_mb_per_tok": 108.14,
+      "oracle_hit_rate": 0.8963,
+      "oracle_miss_mb_per_tok": 55.97,
+      "oracle_pcie_ms_at_6440mbs": 8.69,
+      "lru_pcie_ms_at_6440mbs": 16.79,
+      "passes_64mb_halfstep_50tps": true,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.35,
+      "cache_mb_majorana": 1499.2,
+      "static_hit_rate": 0.5823,
+      "static_miss_mb_per_tok": 249.27,
+      "lru_hit_rate": 0.8684,
+      "lru_miss_mb_per_tok": 71.5,
+      "oracle_hit_rate": 0.9317,
+      "oracle_miss_mb_per_tok": 37.01,
+      "oracle_pcie_ms_at_6440mbs": 5.75,
+      "lru_pcie_ms_at_6440mbs": 11.1,
+      "passes_64mb_halfstep_50tps": true,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.5,
+      "cache_mb_majorana": 2141.7,
+      "static_hit_rate": 0.7174,
+      "static_miss_mb_per_tok": 170.36,
+      "lru_hit_rate": 0.9277,
+      "lru_miss_mb_per_tok": 39.08,
+      "oracle_hit_rate": 0.9538,
+      "oracle_miss_mb_per_tok": 25.07,
+      "oracle_pcie_ms_at_6440mbs": 3.89,
+      "lru_pcie_ms_at_6440mbs": 6.07,
+      "passes_64mb_halfstep_50tps": true,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.67,
+      "cache_mb_majorana": 2869.8,
+      "static_hit_rate": 0.838,
+      "static_miss_mb_per_tok": 96.61,
+      "lru_hit_rate": 0.9507,
+      "lru_miss_mb_per_tok": 26.61,
+      "oracle_hit_rate": 0.9623,
+      "oracle_miss_mb_per_tok": 20.5,
+      "oracle_pcie_ms_at_6440mbs": 3.18,
+      "lru_pcie_ms_at_6440mbs": 4.13,
+      "passes_64mb_halfstep_50tps": true,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.75,
+      "cache_mb_majorana": 3212.5,
+      "static_hit_rate": 0.8991,
+      "static_miss_mb_per_tok": 60.45,
+      "lru_hit_rate": 0.9571,
+      "lru_miss_mb_per_tok": 23.05,
+      "oracle_hit_rate": 0.9623,
+      "oracle_miss_mb_per_tok": 20.5,
+      "oracle_pcie_ms_at_6440mbs": 3.18,
+      "lru_pcie_ms_at_6440mbs": 3.58,
+      "passes_64mb_halfstep_50tps": true,
+      "passes_128mb_hard_50tps": true
+    },
+    {
+      "cache_frac": 0.85,
+      "cache_mb_majorana": 3640.8,
+      "static_hit_rate": 0.9432,
+      "static_miss_mb_per_tok": 33.72,
+      "lru_hit_rate": 0.9614,
+      "lru_miss_mb_per_tok": 20.98,
+      "oracle_hit_rate": 0.9623,
+      "oracle_miss_mb_per_tok": 20.5,
+      "oracle_pcie_ms_at_6440mbs": 3.18,
+      "lru_pcie_ms_at_6440mbs": 3.26,
+      "passes_64mb_halfstep_50tps": true,
+      "passes_128mb_hard_50tps": true
+    }
+  ],
+  "giant_moe_pcie_projections": [
+    {
+      "name": "Qwen4-35B-A3B @ 1.5bpw (6.56 GB)",
+      "total_gb": 6.56,
+      "active_ffn_mb_tok": 560.0,
+      "vram_frac": 0.67,
+      "lru_hit_rate": 0.9507,
+      "oracle_hit_rate": 0.9623,
+      "static_hit_rate": 0.838,
+      "lru_cold_mb_tok": 27.6,
+      "oracle_cold_mb_tok": 21.1,
+      "static_cold_mb_tok": 90.7,
+      "lru_max_pcie_tps": 233.27,
+      "oracle_max_pcie_tps": 305.04,
+      "lru_max_ddr4_1ch_tps": 446.61,
+      "fits_8gb_ram": true,
+      "fits_40gb_ram": true
+    },
+    {
+      "name": "100B-A5B MoE @ 1.5bpw (18.75 GB)",
+      "total_gb": 18.75,
+      "active_ffn_mb_tok": 940.0,
+      "vram_frac": 0.25,
+      "lru_hit_rate": 0.8048,
+      "oracle_hit_rate": 0.8963,
+      "static_hit_rate": 0.473,
+      "lru_cold_mb_tok": 183.5,
+      "oracle_cold_mb_tok": 97.5,
+      "static_cold_mb_tok": 495.4,
+      "lru_max_pcie_tps": 35.1,
+      "oracle_max_pcie_tps": 66.07,
+      "lru_max_ddr4_1ch_tps": 67.2,
+      "fits_8gb_ram": false,
+      "fits_40gb_ram": true
+    },
+    {
+      "name": "235B-A10B MoE @ 1.5bpw (44.06 GB)",
+      "total_gb": 44.06,
+      "active_ffn_mb_tok": 1875.0,
+      "vram_frac": 0.1,
+      "lru_hit_rate": 0.5385,
+      "oracle_hit_rate": 0.7505,
+      "static_hit_rate": 0.2594,
+      "lru_cold_mb_tok": 865.3,
+      "oracle_cold_mb_tok": 467.8,
+      "static_cold_mb_tok": 1388.6,
+      "lru_max_pcie_tps": 7.44,
+      "oracle_max_pcie_tps": 13.77,
+      "lru_max_ddr4_1ch_tps": 14.25,
+      "fits_8gb_ram": false,
+      "fits_40gb_ram": false
+    },
+    {
+      "name": "DeepSeek-V4.1-Flash 552B @ 1.5bpw (103.5 GB)",
+      "total_gb": 103.5,
+      "active_ffn_mb_tok": 2800.0,
+      "vram_frac": 0.05,
+      "lru_hit_rate": 0.3093,
+      "oracle_hit_rate": 0.5731,
+      "static_hit_rate": 0.1575,
+      "lru_cold_mb_tok": 1934.0,
+      "oracle_cold_mb_tok": 1195.3,
+      "static_cold_mb_tok": 2359.0,
+      "lru_max_pcie_tps": 3.33,
+      "oracle_max_pcie_tps": 5.39,
+      "lru_max_ddr4_1ch_tps": 6.38,
+      "fits_8gb_ram": false,
+      "fits_40gb_ram": false
+    }
+  ],
+  "per_layer_skew": [
+    {
+      "phys_layer": 0,
+      "unique_used_of_128": 123,
+      "top16_share": 0.4017,
+      "top32_share": 0.582
+    },
+    {
+      "phys_layer": 1,
+      "unique_used_of_128": 120,
+      "top16_share": 0.3978,
+      "top32_share": 0.6055
+    },
+    {
+      "phys_layer": 2,
+      "unique_used_of_128": 127,
+      "top16_share": 0.3424,
+      "top32_share": 0.5312
+    },
+    {
+      "phys_layer": 3,
+      "unique_used_of_128": 125,
+      "top16_share": 0.2917,
+      "top32_share": 0.4876
+    },
+    {
+      "phys_layer": 4,
+      "unique_used_of_128": 125,
+      "top16_share": 0.3379,
+      "top32_share": 0.5384
+    },
+    {
+      "phys_layer": 5,
+      "unique_used_of_128": 123,
+      "top16_share": 0.3633,
+      "top32_share": 0.5592
+    },
+    {
+      "phys_layer": 6,
+      "unique_used_of_128": 119,
+      "top16_share": 0.4128,
+      "top32_share": 0.6237
+    },
+    {
+      "phys_layer": 7,
+      "unique_used_of_128": 115,
+      "top16_share": 0.4494,
+      "top32_share": 0.6552
+    },
+    {
+      "phys_layer": 8,
+      "unique_used_of_128": 108,
+      "top16_share": 0.4709,
+      "top32_share": 0.6944
+    },
+    {
+      "phys_layer": 9,
+      "unique_used_of_128": 112,
+      "top16_share": 0.4861,
+      "top32_share": 0.727
+    },
+    {
+      "phys_layer": 10,
+      "unique_used_of_128": 107,
+      "top16_share": 0.4293,
+      "top32_share": 0.6862
+    },
+    {
+      "phys_layer": 11,
+      "unique_used_of_128": 109,
+      "top16_share": 0.4384,
+      "top32_share": 0.6803
+    },
+    {
+      "phys_layer": 12,
+      "unique_used_of_128": 122,
+      "top16_share": 0.3483,
+      "top32_share": 0.554
+    },
+    {
+      "phys_layer": 13,
+      "unique_used_of_128": 116,
+      "top16_share": 0.4299,
+      "top32_share": 0.6417
+    },
+    {
+      "phys_layer": 14,
+      "unique_used_of_128": 115,
+      "top16_share": 0.3902,
+      "top32_share": 0.6113
+    },
+    {
+      "phys_layer": 15,
+      "unique_used_of_128": 116,
+      "top16_share": 0.4609,
+      "top32_share": 0.686
+    },
+    {
+      "phys_layer": 16,
+      "unique_used_of_128": 122,
+      "top16_share": 0.4301,
+      "top32_share": 0.6228
+    },
+    {
+      "phys_layer": 17,
+      "unique_used_of_128": 123,
+      "top16_share": 0.5414,
+      "top32_share": 0.7198
+    },
+    {
+      "phys_layer": 18,
+      "unique_used_of_128": 90,
+      "top16_share": 0.5482,
+      "top32_share": 0.791
+    },
+    {
+      "phys_layer": 19,
+      "unique_used_of_128": 113,
+      "top16_share": 0.4733,
+      "top32_share": 0.7077
+    },
+    {
+      "phys_layer": 20,
+      "unique_used_of_128": 112,
+      "top16_share": 0.4674,
+      "top32_share": 0.6771
+    },
+    {
+      "phys_layer": 21,
+      "unique_used_of_128": 106,
+      "top16_share": 0.4212,
+      "top32_share": 0.6589
+    },
+    {
+      "phys_layer": 22,
+      "unique_used_of_128": 112,
+      "top16_share": 0.4023,
+      "top32_share": 0.61
+    },
+    {
+      "phys_layer": 23,
+      "unique_used_of_128": 116,
+      "top16_share": 0.3789,
+      "top32_share": 0.5762
+    }
+  ],
+  "non_looped_pass0_replay": [
+    {
+      "frac": 0.05,
+      "static_hit": 0.1554,
+      "lru_hit": 0.0,
+      "oracle_hit": 0.5162
+    },
+    {
+      "frac": 0.1,
+      "static_hit": 0.2454,
+      "lru_hit": 0.4609,
+      "oracle_hit": 0.6955
+    },
+    {
+      "frac": 0.25,
+      "static_hit": 0.4562,
+      "lru_hit": 0.7548,
+      "oracle_hit": 0.8683
+    },
+    {
+      "frac": 0.5,
+      "static_hit": 0.7174,
+      "lru_hit": 0.8971,
+      "oracle_hit": 0.9276
+    },
+    {
+      "frac": 0.67,
+      "static_hit": 0.8551,
+      "lru_hit": 0.9226,
+      "oracle_hit": 0.9301
+    }
+  ]
+}

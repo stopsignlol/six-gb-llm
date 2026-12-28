@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ALPHA",
+    "depth": 0.15,
+    "active": "MJR-9449-NWK-307",
+    "decoy": "MJR-8179-UND-923"
+  },
+  {
+    "id": "BETA",
+    "depth": 0.5,
+    "active": "VTR-1546-MJE-465",
+    "decoy": "VTR-5981-MGA-715"
+  },
+  {
+    "id": "GAMMA",
+    "depth": 0.85,
+    "active": "QWN-9132-RCC-225",
+    "decoy": "QWN-4044-VWM-824"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "hyp_id": "HYP-021",
+  "model": "majorana",
+  "model_label": "majorana-1s",
+  "trace_opt_base": "97413a1",
+  "mach1_base": "257c8b1729cba6efc506d9323646cce12b4f1738",
+  "patch_sha256": "48ab0df0f7799d5ffb369f0ec251350bb9f8b3b4862c4755364274e3e7ac3ee1",
+  "baseline_tg_tps": 21.447587,
+  "matched": {
+    "control": {
+      "pp128": 61.21063,
+      "pp_sd": 1.051485,
+      "tg64": 25.398095,
+      "tg_sd": 0.051958,
+      "trellis_mm_calls": 6240,
+      "trellis_mm_total_ms": 1664.9350889999998,
+      "trellis_mm_us": 266.8165206730769,
+      "first_token_s": [
+        0.259659,
+        0.302318,
+        0.257967
+      ]
+    },
+    "candidate": {
+      "pp128": 61.076682,
+      "pp_sd": 0.898677,
+      "tg64": 26.594367,
+      "tg_sd": 0.111586,
+      "trellis_mm_calls": 6240,
+      "trellis_mm_total_ms": 1541.437516,
+      "trellis_mm_us": 247.02524294871796,
+      "first_token_s": [
+        0.226918,
+        0.567456,
+        0.258014
+      ]
+    }
+  },
+  "benchmark_settings_match": true,
+  "warm_tg_tps": 26.594367,
+  "pp_tps": 61.076682,
+  "tg_delta_pct": 4.710085539880038,
+  "pp_delta_pct": -0.21883127162717342,
+  "kernel_delta_pct": -7.417560829604208,
+  "peak_gpu_temp_c": 74.0,
+  "peak_cpu_temp_c": 72.0,
+  "peak_vram_mib": 5734.0,
+  "temperatures": {
+    "blocking/smoke": {
+      "start_gpu_c": 47.0,
+      "gpu_c": 74.0,
+      "cpu_c": 72.0,
+      "vram_mib": 5734.0
+    },
+    "build": {
+      "start_gpu_c": 28.0,
+      "gpu_c": 28.0,
+      "cpu_c": 64.0,
+      "vram_mib": 5630.0
+    },
+    "build_smoke": {
+      "start_gpu_c": 52.0,
+      "gpu_c": 52.0,
+      "cpu_c": 53.0,
+      "vram_mib": 155.0
+    },
+    "candidate": {
+      "start_gpu_c": 44.0,
+      "gpu_c": 52.0,
+      "cpu_c": 64.0,
+      "vram_mib": 5440.0
+    },
+    "candidate_logits": {
+      "start_gpu_c": 36.0,
+      "gpu_c": 44.0,
+      "cpu_c": 55.0,
+      "vram_mib": 5722.0
+    },
+    "candidate_nsys": {
+      "start_gpu_c": 40.0,
+      "gpu_c": 52.0,
+      "cpu_c": 63.0,
+      "vram_mib": 5224.0
+    },
+    "control": {
+      "start_gpu_c": 38.0,
+      "gpu_c": 49.0,
+      "cpu_c": 61.0,
+      "vram_mib": 5440.0
+    },
+    "control_logits": {
+      "start_gpu_c": 29.0,
+      "gpu_c": 42.0,
+      "cpu_c": 57.0,
+      "vram_mib": 5722.0
+    },
+    "control_nsys": {
+      "start_gpu_c": 43.0,
+      "gpu_c": 52.0,
+      "cpu_c": 63.0,
+      "vram_mib": 5224.0
+    },
+    "smoke": {
+      "start_gpu_c": 41.0,
+      "gpu_c": 74.0,
+      "cpu_c": 75.0,
+      "vram_mib": 5632.0
+    }
+  },
+  "aborted_smoke": {
+    "reason": "CPU reached thermal stop at 75 C",
+    "peak_cpu_c": 75.0,
+    "peak_gpu_c": 74.0
+  },
+  "peak_scope": "completed runs",
+  "quality_server": "CUDA blocking waits, --poll 0 --poll-batch 0",
+  "smoke_paused_samples": 484,
+  "smoke_passed": true,
+  "smoke_pass_count": 17,
+  "smoke_graded": 17,
+  "quality_score": 100.0,
+  "full_logits_bit_equal": true,
+  "fp32_values": 19805742,
+  "greedy_steps": 99,
+  "measured_targets_met": true,
+  "deployed": false
+}

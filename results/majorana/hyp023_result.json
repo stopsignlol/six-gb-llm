@@ -1,0 +1,62 @@
+{
+  "hyp_id": "HYP-023",
+  "model": "majorana",
+  "model_label": "majorana-1s",
+  "config_label": "sm75_uint4_inkling_fast_tiles16_direct_nobank_vhash_hash_occ50_k8",
+  "ctx": 32768,
+  "patch_sha256": "c1588935fb714f18a4562007edd5430cb6c26094c3938187b7ab808ab13d8765",
+  "baseline_tg_tps": 27.997,
+  "matched": {
+    "control": {
+      "pp128": 57.361,
+      "tg64": 27.647,
+      "trellis_mm_us": 222.12
+    },
+    "candidate": {
+      "pp128": 57.18,
+      "tg64": 30.487,
+      "cool_boost_tg64_mean": 30.702,
+      "trellis_mm_us": 187.69
+    }
+  },
+  "ablation_023a_b_c": {
+    "023A": {
+      "tg_mean": 30.103,
+      "pp_mean": 57.718
+    },
+    "023B": {
+      "tg_mean": 30.635,
+      "pp_mean": 57.824,
+      "delta_vs_023A_pct": 1.767
+    },
+    "023C": {
+      "tg_mean": 30.702,
+      "pp_mean": 57.83,
+      "delta_vs_023A_pct": 1.99
+    }
+  },
+  "live_32k_k8_tg_tps": 29.1,
+  "benchmark_settings_match": true,
+  "warm_tg_tps": 30.487,
+  "pp_tps": 57.18,
+  "tg_delta_pct": 10.274,
+  "pp_delta_pct": -0.316,
+  "kernel_delta_pct": -15.5,
+  "peak_gpu_temp_c": 76.0,
+  "peak_cpu_temp_c": 78.0,
+  "peak_vram_mib": 5722.0,
+  "quality_server": "CUDA blocking waits, --ubatch-size 128 --poll 0 --poll-batch 0",
+  "smoke_paused_samples": 537,
+  "smoke_passed": true,
+  "smoke_pass_count": 17,
+  "smoke_graded": 17,
+  "quality_score": 100.0,
+  "quality_max": 100.0,
+  "tool_call_native_ok": true,
+  "full_logits_bit_equal": true,
+  "logits_sha256": "1116da8a7eef55092141456f47b255712dc50b912596710d0f98861dcaec916e",
+  "fp32_values": 19805742,
+  "greedy_steps": 99,
+  "measured_targets_met": true,
+  "deployed": true
+}

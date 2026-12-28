@@ -1,0 +1,1577 @@
+{
+  "hypothesis_id": "HYP-034",
+  "timestamp_utc": "2026-12-28T04:11:36.248341+00:00",
+  "mode": "zero_download_http_range_header_inventory",
+  "hardware_budgets_mib": {
+    "vram_cap": 5734.0,
+    "ram_cap_conservative": 6200.0,
+    "ram_total": 7761.0,
+    "os_reserve": 1500.0
+  },
+  "repos_checked": {
+    "piskle/Qwen4-35B-A3B-PLE-GGUF": [
+      {
+        "filename": "Qwen4-35B-A3B-BF16-engram.gguf",
+        "size_gb": 40.961,
+        "size_mib": 39063.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q1_0-engram.gguf",
+        "size_gb": 2.88,
+        "size_mib": 2746.6
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q2_0-engram.gguf",
+        "size_gb": 5.76,
+        "size_mib": 5493.3
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_0-engram.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_1-engram.gguf",
+        "size_gb": 12.8,
+        "size_mib": 12207.3
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q5_0-engram.gguf",
+        "size_gb": 14.08,
+        "size_mib": 13428.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q5_1-engram.gguf",
+        "size_gb": 15.36,
+        "size_mib": 14648.8
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q8_0-engram.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-mxfp4-engram.gguf",
+        "size_gb": 10.88,
+        "size_mib": 10376.2
+      }
+    ],
+    "kineticforge/Particle-Qwen4-35B-A3B-IQ2-Q1-PLE": [
+      {
+        "filename": "Qwen4-35B-A3B-PLE-Q1_0.gguf",
+        "size_gb": 2.88,
+        "size_mib": 2746.6
+      }
+    ],
+    "unsloth/Qwen4-35B-A3B-GGUF": [
+      {
+        "filename": "BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+        "size_gb": 36.114,
+        "size_mib": 34440.7
+      },
+      {
+        "filename": "BF16/Qwen4-35B-A3B-BF16-00002-of-00003.gguf",
+        "size_gb": 35.736,
+        "size_mib": 34080.9
+      },
+      {
+        "filename": "BF16/Qwen4-35B-A3B-BF16-00003-of-00003.gguf",
+        "size_gb": 40.961,
+        "size_mib": 39063.4
+      },
+      {
+        "filename": "MTP/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "size_gb": 0.24,
+        "size_mib": 229.2
+      },
+      {
+        "filename": "MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf",
+        "size_gb": 0.431,
+        "size_mib": 411.2
+      },
+      {
+        "filename": "MTP/mtp-Qwen4-35B-A3B-BF16.gguf",
+        "size_gb": 3.764,
+        "size_mib": 3589.2
+      },
+      {
+        "filename": "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+        "size_gb": 1.578,
+        "size_mib": 1505.3
+      },
+      {
+        "filename": "MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+        "size_gb": 1.686,
+        "size_mib": 1607.4
+      },
+      {
+        "filename": "MTP/mtp-Qwen4-35B-A3B-Q6_K.gguf",
+        "size_gb": 1.799,
+        "size_mib": 1716.0
+      },
+      {
+        "filename": "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+        "size_gb": 2.007,
+        "size_mib": 1913.8
+      },
+      {
+        "filename": "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+        "size_gb": 38.233,
+        "size_mib": 36461.6
+      },
+      {
+        "filename": "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      },
+      {
+        "filename": "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+        "size_gb": 10.826,
+        "size_mib": 10324.3
+      },
+      {
+        "filename": "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+        "size_gb": 9.752,
+        "size_mib": 9300.3
+      },
+      {
+        "filename": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+        "size_gb": 15.093,
+        "size_mib": 14393.6
+      },
+      {
+        "filename": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+        "size_gb": 14.02,
+        "size_mib": 13370.6
+      },
+      {
+        "filename": "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+        "size_gb": 12.954,
+        "size_mib": 12354.0
+      },
+      {
+        "filename": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+        "size_gb": 11.877,
+        "size_mib": 11326.3
+      },
+      {
+        "filename": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+        "size_gb": 18.289,
+        "size_mib": 17441.7
+      },
+      {
+        "filename": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+        "size_gb": 17.215,
+        "size_mib": 16417.5
+      },
+      {
+        "filename": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+        "size_gb": 21.582,
+        "size_mib": 20582.0
+      },
+      {
+        "filename": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "size_gb": 20.516,
+        "size_mib": 19565.9
+      },
+      {
+        "filename": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+        "size_gb": 16.162,
+        "size_mib": 15412.8
+      },
+      {
+        "filename": "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+        "size_gb": 19.361,
+        "size_mib": 18463.8
+      },
+      {
+        "filename": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_gb": 23.664,
+        "size_mib": 22568.1
+      },
+      {
+        "filename": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+        "size_gb": 22.656,
+        "size_mib": 21606.0
+      },
+      {
+        "filename": "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "size_gb": 24.719,
+        "size_mib": 23574.0
+      },
+      {
+        "filename": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.6
+      },
+      {
+        "filename": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+        "size_gb": 27.018,
+        "size_mib": 25766.2
+      },
+      {
+        "filename": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+        "size_gb": 15.36,
+        "size_mib": 14648.8
+      },
+      {
+        "filename": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00001-of-00002.gguf",
+        "size_gb": 25.898,
+        "size_mib": 24698.5
+      },
+      {
+        "filename": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00002-of-00002.gguf",
+        "size_gb": 15.36,
+        "size_mib": 14648.8
+      },
+      {
+        "filename": "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+        "size_gb": 27.839,
+        "size_mib": 26549.0
+      },
+      {
+        "filename": "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+        "size_gb": 15.36,
+        "size_mib": 14648.8
+      },
+      {
+        "filename": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+        "size_gb": 29.187,
+        "size_mib": 27834.9
+      },
+      {
+        "filename": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      },
+      {
+        "filename": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+        "size_gb": 30.451,
+        "size_mib": 29040.3
+      },
+      {
+        "filename": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      },
+      {
+        "filename": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+        "size_gb": 40.53,
+        "size_mib": 38652.6
+      },
+      {
+        "filename": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      },
+      {
+        "filename": "mmproj-BF16.gguf",
+        "size_gb": 0.903,
+        "size_mib": 861.0
+      },
+      {
+        "filename": "mmproj-F16.gguf",
+        "size_gb": 0.899,
+        "size_mib": 857.6
+      },
+      {
+        "filename": "mmproj-F32.gguf",
+        "size_gb": 1.786,
+        "size_mib": 1703.6
+      }
+    ],
+    "ggml-org/Qwen4-35B-A3B-GGUF": [
+      {
+        "filename": "Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf",
+        "size_gb": 0.011,
+        "size_mib": 10.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q2_K-00002-of-00003.gguf",
+        "size_gb": 23.46,
+        "size_mib": 22373.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q2_K-00003-of-00003.gguf",
+        "size_gb": 4.394,
+        "size_mib": 4190.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf",
+        "size_gb": 0.011,
+        "size_mib": 10.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_K-00002-of-00003.gguf",
+        "size_gb": 27.99,
+        "size_mib": 26693.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_K-00003-of-00003.gguf",
+        "size_gb": 4.897,
+        "size_mib": 4670.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+        "size_gb": 0.011,
+        "size_mib": 10.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+        "size_gb": 27.99,
+        "size_mib": 26693.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+        "size_gb": 4.897,
+        "size_mib": 4670.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+        "size_gb": 0.011,
+        "size_mib": 10.4
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q8_0-00002-of-00003.gguf",
+        "size_gb": 42.619,
+        "size_mib": 40645.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf",
+        "size_gb": 6.374,
+        "size_mib": 6078.4
+      },
+      {
+        "filename": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+        "size_gb": 0.614,
+        "size_mib": 585.7
+      },
+      {
+        "filename": "mtp-Qwen4-35B-A3B-BF16.gguf",
+        "size_gb": 3.764,
+        "size_mib": 3589.2
+      },
+      {
+        "filename": "mtp-Qwen4-35B-A3B-Q4_0.gguf",
+        "size_gb": 1.087,
+        "size_mib": 1036.8
+      },
+      {
+        "filename": "mtp-Qwen4-35B-A3B-Q8_0.gguf",
+        "size_gb": 2.007,
+        "size_mib": 1913.8
+      }
+    ],
+    "jesdga/Qwen4-35B-A3B-Basalt": [],
+    "strata-engine/Qwen4-35B-A3B-Strata": [
+      {
+        "filename": "Qwen4-35B-A3B-PLE-Q4.gguf",
+        "size_gb": 11.52,
+        "size_mib": 10986.5
+      },
+      {
+        "filename": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      }
+    ],
+    "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": [
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+        "size_gb": 13.386,
+        "size_mib": 12766.3
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-IQ3_S-00001-of-00002.gguf",
+        "size_gb": 16.614,
+        "size_mib": 15844.3
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "size_gb": 15.538,
+        "size_mib": 14818.1
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-Q2_K_XL-00001-of-00002.gguf",
+        "size_gb": 14.463,
+        "size_mib": 13792.9
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf",
+        "size_gb": 16.615,
+        "size_mib": 15845.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-Q3_K_XL-00001-of-00002.gguf",
+        "size_gb": 18.773,
+        "size_mib": 17903.0
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-Q3_K_XXS-00001-of-00002.gguf",
+        "size_gb": 14.461,
+        "size_mib": 13790.6
+      },
+      {
+        "filename": "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf",
+        "size_gb": 20.924,
+        "size_mib": 19955.0
+      },
+      {
+        "filename": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+        "size_gb": 0.903,
+        "size_mib": 861.0
+      },
+      {
+        "filename": "ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+        "size_gb": 40.961,
+        "size_mib": 39063.4
+      },
+      {
+        "filename": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "size_gb": 21.76,
+        "size_mib": 20752.4
+      }
+    ]
+  },
+  "gguf_headers": [
+    {
+      "repo": "piskle/Qwen4-35B-A3B-PLE-GGUF",
+      "filename": "Qwen4-35B-A3B-Q1_0-engram.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 2097152,
+      "n_tensors": 1,
+      "n_kv": 3,
+      "kv_summary": {},
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "per_layer_token_embd.weight",
+          "shape": [
+            128,
+            160003584
+          ],
+          "type": "Q1_0",
+          "mib": 2746.64
+        }
+      ],
+      "categories": {
+        "ple_ngram": {
+          "count": 1,
+          "params": 20480458752,
+          "mib": 2746.64,
+          "gb_decimal": 2.88,
+          "types": {
+            "Q1_0": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 2.88,
+      "total_tensor_mib": 2746.64
+    },
+    {
+      "repo": "piskle/Qwen4-35B-A3B-PLE-GGUF",
+      "filename": "Qwen4-35B-A3B-Q2_0-engram.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 2097152,
+      "n_tensors": 1,
+      "n_kv": 3,
+      "kv_summary": {},
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "per_layer_token_embd.weight",
+          "shape": [
+            128,
+            160003584
+          ],
+          "type": "Q2_0",
+          "mib": 5493.29
+        }
+      ],
+      "categories": {
+        "ple_ngram": {
+          "count": 1,
+          "params": 20480458752,
+          "mib": 5493.29,
+          "gb_decimal": 5.76,
+          "types": {
+            "Q2_0": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 5.76,
+      "total_tensor_mib": 5493.29
+    },
+    {
+      "repo": "piskle/Qwen4-35B-A3B-PLE-GGUF",
+      "filename": "Qwen4-35B-A3B-Q4_0-engram.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 2097152,
+      "n_tensors": 1,
+      "n_kv": 3,
+      "kv_summary": {},
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "per_layer_token_embd.weight",
+          "shape": [
+            128,
+            160003584
+          ],
+          "type": "Q4_0",
+          "mib": 10986.57
+        }
+      ],
+      "categories": {
+        "ple_ngram": {
+          "count": 1,
+          "params": 20480458752,
+          "mib": 10986.57,
+          "gb_decimal": 11.52,
+          "types": {
+            "Q4_0": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 11.52,
+      "total_tensor_mib": 10986.57
+    },
+    {
+      "repo": "kineticforge/Particle-Qwen4-35B-A3B-IQ2-Q1-PLE",
+      "filename": "Qwen4-35B-A3B-PLE-Q1_0.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 2097152,
+      "n_tensors": 1,
+      "n_kv": 3,
+      "kv_summary": {},
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "per_layer_token_embd.weight",
+          "shape": [
+            128,
+            160003584
+          ],
+          "type": "Q1_0",
+          "mib": 2746.64
+        }
+      ],
+      "categories": {
+        "ple_ngram": {
+          "count": 1,
+          "params": 20480458752,
+          "mib": 2746.64,
+          "gb_decimal": 2.88,
+          "types": {
+            "Q1_0": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 2.88,
+      "total_tensor_mib": 2746.64
+    },
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "filename": "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 12582912,
+      "n_tensors": 32,
+      "n_kv": 53,
+      "kv_summary": {
+        "general.architecture": "qwen4exp",
+        "general.name": "Qwen4-35B-A3B",
+        "qwen4exp.block_count": 41,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.embedding_length": 2048,
+        "qwen4exp.attention.head_count": 16,
+        "qwen4exp.attention.head_count_kv": 2,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_used_count": 8,
+        "qwen4exp.attention.key_length": 256,
+        "qwen4exp.attention.value_length": 256,
+        "qwen4exp.full_attention_interval": 4,
+        "qwen4exp.attention.indexer.head_count": 4,
+        "qwen4exp.attention.indexer.key_length": 128,
+        "general.quantization_version": 2,
+        "general.file_type": 15
+      },
+      "unknown_types": {},
+      "sample_ple_tensors": [],
+      "categories": {
+        "attn_and_norms": {
+          "count": 21,
+          "params": 41257728,
+          "mib": 24.05,
+          "gb_decimal": 0.025,
+          "types": {
+            "Q4_K": 10,
+            "F32": 9,
+            "BF16": 2
+          }
+        },
+        "other": {
+          "count": 4,
+          "params": 11534336,
+          "mib": 6.19,
+          "gb_decimal": 0.006,
+          "types": {
+            "Q4_K": 4
+          }
+        },
+        "output_head": {
+          "count": 1,
+          "params": 508559360,
+          "mib": 515.31,
+          "gb_decimal": 0.54,
+          "types": {
+            "Q8_0": 1
+          }
+        },
+        "routed_experts": {
+          "count": 3,
+          "params": 805306368,
+          "mib": 432.0,
+          "gb_decimal": 0.453,
+          "types": {
+            "Q4_K": 3
+          }
+        },
+        "router": {
+          "count": 2,
+          "params": 526336,
+          "mib": 2.01,
+          "gb_decimal": 0.002,
+          "types": {
+            "F32": 2
+          }
+        },
+        "token_embd": {
+          "count": 1,
+          "params": 508559360,
+          "mib": 515.31,
+          "gb_decimal": 0.54,
+          "types": {
+            "Q8_0": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 1.567,
+      "total_tensor_mib": 1494.87
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "filename": "Qwen4-35B-A3B-Q2_K-00002-of-00003.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 2097152,
+      "n_tensors": 118,
+      "n_kv": 3,
+      "kv_summary": {},
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "per_layer_token_embd.weight",
+          "shape": [
+            128,
+            160003584
+          ],
+          "type": "IQ4_NL",
+          "mib": 10986.57
+        }
+      ],
+      "categories": {
+        "attn_and_norms": {
+          "count": 5,
+          "params": 4243456,
+          "mib": 6.31,
+          "gb_decimal": 0.007,
+          "types": {
+            "F32": 3,
+            "Q8_0": 1,
+            "BF16": 1
+          }
+        },
+        "other": {
+          "count": 2,
+          "params": 2097152,
+          "mib": 2.12,
+          "gb_decimal": 0.002,
+          "types": {
+            "Q8_0": 2
+          }
+        },
+        "ple_ngram": {
+          "count": 1,
+          "params": 20480458752,
+          "mib": 10986.57,
+          "gb_decimal": 11.52,
+          "types": {
+            "IQ4_NL": 1
+          }
+        },
+        "routed_experts": {
+          "count": 109,
+          "params": 29259464704,
+          "mib": 11376.0,
+          "gb_decimal": 11.929,
+          "types": {
+            "Q2_K": 72,
+            "Q4_K": 37
+          }
+        },
+        "router": {
+          "count": 1,
+          "params": 524288,
+          "mib": 2.0,
+          "gb_decimal": 0.002,
+          "types": {
+            "F32": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 23.46,
+      "total_tensor_mib": 22373.01
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "filename": "Qwen4-35B-A3B-Q2_K-00003-of-00003.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 2097152,
+      "n_tensors": 764,
+      "n_kv": 3,
+      "kv_summary": {},
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "blk.1.ple_key.weight",
+          "shape": [
+            2048,
+            8192
+          ],
+          "type": "Q8_0",
+          "mib": 17.0
+        },
+        {
+          "name": "blk.1.ple_norm_query.weight",
+          "shape": [
+            8192
+          ],
+          "type": "F32",
+          "mib": 0.03
+        },
+        {
+          "name": "blk.1.ple_value.weight",
+          "shape": [
+            2048,
+            2048
+          ],
+          "type": "Q8_0",
+          "mib": 4.25
+        },
+        {
+          "name": "blk.1.ple_conv1d.weight",
+          "shape": [
+            4,
+            8192
+          ],
+          "type": "BF16",
+          "mib": 0.06
+        },
+        {
+          "name": "blk.1.ple_norm_conv.weight",
+          "shape": [
+            8192
+          ],
+          "type": "F32",
+          "mib": 0.03
+        },
+        {
+          "name": "blk.1.ple_norm_key.weight",
+          "shape": [
+            8192
+          ],
+          "type": "F32",
+          "mib": 0.03
+        }
+      ],
+      "categories": {
+        "attn_and_norms": {
+          "count": 548,
+          "params": 1636078720,
+          "mib": 1830.6,
+          "gb_decimal": 1.92,
+          "types": {
+            "F32": 238,
+            "BF16": 131,
+            "Q8_0": 179
+          }
+        },
+        "other": {
+          "count": 118,
+          "params": 123731968,
+          "mib": 125.38,
+          "gb_decimal": 0.131,
+          "types": {
+            "Q8_0": 118
+          }
+        },
+        "output_head": {
+          "count": 1,
+          "params": 508559360,
+          "mib": 515.31,
+          "gb_decimal": 0.54,
+          "types": {
+            "Q8_0": 1
+          }
+        },
+        "ple_ngram": {
+          "count": 6,
+          "params": 21028864,
+          "mib": 21.41,
+          "gb_decimal": 0.022,
+          "types": {
+            "Q8_0": 2,
+            "F32": 3,
+            "BF16": 1
+          }
+        },
+        "routed_experts": {
+          "count": 11,
+          "params": 2952790016,
+          "mib": 1104.0,
+          "gb_decimal": 1.158,
+          "types": {
+            "Q2_K": 8,
+            "Q4_K": 3
+          }
+        },
+        "router": {
+          "count": 79,
+          "params": 20529152,
+          "mib": 78.31,
+          "gb_decimal": 0.082,
+          "types": {
+            "F32": 79
+          }
+        },
+        "token_embd": {
+          "count": 1,
+          "params": 508559360,
+          "mib": 515.31,
+          "gb_decimal": 0.54,
+          "types": {
+            "Q8_0": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 4.394,
+      "total_tensor_mib": 4190.32
+    },
+    {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "filename": "Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 10948256,
+      "n_tensors": 0,
+      "n_kv": 67,
+      "kv_summary": {
+        "general.architecture": "qwen4exp",
+        "general.name": "Qwen4-35B-A3B",
+        "qwen4exp.block_count": 40,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.embedding_length": 2048,
+        "qwen4exp.attention.head_count": 16,
+        "qwen4exp.attention.head_count_kv": 2,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_used_count": 8,
+        "qwen4exp.attention.key_length": 256,
+        "qwen4exp.attention.value_length": 256,
+        "qwen4exp.full_attention_interval": 4,
+        "qwen4exp.attention.indexer.head_count": 4,
+        "qwen4exp.attention.indexer.key_length": 128,
+        "qwen4exp.ple.layers": [
+          1
+        ],
+        "qwen4exp.ple.ngram_size": 3,
+        "qwen4exp.ple.heads_per_ngram": 8,
+        "qwen4exp.ple.conv_kernel": 4,
+        "qwen4exp.ple.eos_token_id": 248044,
+        "qwen4exp.ple.image_token_id": 248056,
+        "qwen4exp.embedding_length_per_layer_input": 128,
+        "qwen4exp.ple.layer_multipliers": [
+          23703573157769,
+          20109073645365,
+          8052911324071
+        ],
+        "qwen4exp.ple.head_offsets": [
+          0,
+          10000019,
+          20000098,
+          30000201,
+          40000322,
+          50000461,
+          60000602,
+          70000771,
+          80000960,
+          90001183,
+          100001412,
+          110001659,
+          120001912,
+          130002173,
+          140002444,
+          150002747
+        ],
+        "qwen4exp.ple.head_vocab_sizes": [
+          10000019,
+          10000079,
+          10000103,
+          10000121,
+          10000139,
+          10000141,
+          10000169,
+          10000189,
+          10000223,
+          10000229,
+          10000247,
+          10000253,
+          10000261,
+          10000271,
+          10000303,
+          10000339
+        ],
+        "general.quantization_version": 2,
+        "general.file_type": 10
+      },
+      "unknown_types": {},
+      "sample_ple_tensors": [],
+      "categories": {},
+      "total_tensor_gb_decimal": 0.0,
+      "total_tensor_mib": 0.0
+    },
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "filename": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+      "gguf_version": 3,
+      "header_bytes_fetched": 12582912,
+      "n_tensors": 911,
+      "n_kv": 70,
+      "kv_summary": {
+        "general.architecture": "qwen4exp",
+        "general.name": "Qwen4-35B-A3B",
+        "qwen4exp.block_count": 41,
+        "qwen4exp.context_length": 1048576,
+        "qwen4exp.embedding_length": 2048,
+        "qwen4exp.attention.head_count": 16,
+        "qwen4exp.attention.head_count_kv": 2,
+        "qwen4exp.expert_count": 256,
+        "qwen4exp.expert_used_count": 8,
+        "qwen4exp.attention.key_length": 256,
+        "qwen4exp.attention.value_length": 256,
+        "qwen4exp.full_attention_interval": 4,
+        "qwen4exp.attention.indexer.head_count": 4,
+        "qwen4exp.attention.indexer.key_length": 128,
+        "qwen4exp.ple.layers": [
+          1
+        ],
+        "qwen4exp.ple.ngram_size": 3,
+        "qwen4exp.ple.heads_per_ngram": 8,
+        "qwen4exp.ple.conv_kernel": 4,
+        "qwen4exp.ple.eos_token_id": 248044,
+        "qwen4exp.ple.image_token_id": 248056,
+        "qwen4exp.embedding_length_per_layer_input": 128,
+        "qwen4exp.ple.layer_multipliers": [
+          23703573157769,
+          20109073645365,
+          8052911324071
+        ],
+        "qwen4exp.ple.head_offsets": [
+          0,
+          10000019,
+          20000098,
+          30000201,
+          40000322,
+          50000461,
+          60000602,
+          70000771,
+          80000960,
+          90001183,
+          100001412,
+          110001659,
+          120001912,
+          130002173,
+          140002444,
+          150002747
+        ],
+        "qwen4exp.ple.head_vocab_sizes": [
+          10000019,
+          10000079,
+          10000103,
+          10000121,
+          10000139,
+          10000141,
+          10000169,
+          10000189,
+          10000223,
+          10000229,
+          10000247,
+          10000253,
+          10000261,
+          10000271,
+          10000303,
+          10000339
+        ],
+        "general.quantization_version": 2,
+        "general.file_type": 24
+      },
+      "unknown_types": {},
+      "sample_ple_tensors": [
+        {
+          "name": "blk.1.ple_conv1d.weight",
+          "shape": [
+            4,
+            8192
+          ],
+          "type": "F16",
+          "mib": 0.06
+        },
+        {
+          "name": "blk.1.ple_key.weight",
+          "shape": [
+            2048,
+            8192
+          ],
+          "type": "BF16",
+          "mib": 32.0
+        },
+        {
+          "name": "blk.1.ple_norm_conv.weight",
+          "shape": [
+            8192
+          ],
+          "type": "F32",
+          "mib": 0.03
+        },
+        {
+          "name": "blk.1.ple_norm_key.weight",
+          "shape": [
+            8192
+          ],
+          "type": "F32",
+          "mib": 0.03
+        },
+        {
+          "name": "blk.1.ple_norm_query.weight",
+          "shape": [
+            8192
+          ],
+          "type": "F32",
+          "mib": 0.03
+        },
+        {
+          "name": "blk.1.ple_value.weight",
+          "shape": [
+            2048,
+            2048
+          ],
+          "type": "BF16",
+          "mib": 8.0
+        }
+      ],
+      "categories": {
+        "attn_and_norms": {
+          "count": 574,
+          "params": 1681579904,
+          "mib": 1045.02,
+          "gb_decimal": 1.096,
+          "types": {
+            "Q8_0": 112,
+            "F32": 250,
+            "BF16": 22,
+            "Q4_K": 150,
+            "Q5_K": 40
+          }
+        },
+        "other": {
+          "count": 124,
+          "params": 137363456,
+          "mib": 88.69,
+          "gb_decimal": 0.093,
+          "types": {
+            "Q5_K": 120,
+            "Q4_K": 4
+          }
+        },
+        "output_head": {
+          "count": 1,
+          "params": 508559360,
+          "mib": 272.81,
+          "gb_decimal": 0.286,
+          "types": {
+            "Q4_K": 1
+          }
+        },
+        "ple_ngram": {
+          "count": 6,
+          "params": 21028864,
+          "mib": 40.16,
+          "gb_decimal": 0.042,
+          "types": {
+            "F16": 1,
+            "BF16": 2,
+            "F32": 3
+          }
+        },
+        "routed_experts": {
+          "count": 123,
+          "params": 33017561088,
+          "mib": 7488.0,
+          "gb_decimal": 7.852,
+          "types": {
+            "IQ1_S": 48,
+            "IQ1_M": 16,
+            "IQ2_XXS": 48,
+            "IQ2_XS": 8,
+            "Q4_K": 3
+          }
+        },
+        "router": {
+          "count": 82,
+          "params": 21579776,
+          "mib": 82.32,
+          "gb_decimal": 0.086,
+          "types": {
+            "F32": 82
+          }
+        },
+        "token_embd": {
+          "count": 1,
+          "params": 508559360,
+          "mib": 272.81,
+          "gb_decimal": 0.286,
+          "types": {
+            "IQ4_NL": 1
+          }
+        }
+      },
+      "total_tensor_gb_decimal": 9.741,
+      "total_tensor_mib": 9289.81
+    }
+  ],
+  "qwen4_config": {
+    "model_type": "qwen4_moe_text",
+    "hidden_size": 2048,
+    "num_hidden_layers": 40,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 2,
+    "head_dim": 256,
+    "num_experts": 256,
+    "num_experts_per_tok": 8,
+    "moe_intermediate_size": 512,
+    "shared_expert_intermediate_size": 512,
+    "vocab_size": 248320,
+    "max_position_embeddings": 1048576,
+    "full_attention_interval": 4,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "top_keys": [
+      "architectures",
+      "image_token_id",
+      "language_model_only",
+      "model_type",
+      "text_config",
+      "tie_word_embeddings",
+      "transformers_version",
+      "video_token_id",
+      "vision_config",
+      "vision_end_token_id",
+      "vision_start_token_id"
+    ],
+    "text_keys": [
+      "attention_bias",
+      "attention_dropout",
+      "bos_token_id",
+      "dtype",
+      "eos_token_id",
+      "full_attention_interval",
+      "hc_count",
+      "hc_lowrank",
+      "head_dim",
+      "heads_per_ngram",
+      "hidden_act",
+      "hidden_size",
+      "indexer_budget",
+      "indexer_compress_ratio",
+      "indexer_head_dim",
+      "indexer_kv_heads",
+      "indexer_n_heads",
+      "initializer_range",
+      "layer_types",
+      "linear_conv_kernel_dim",
+      "linear_key_head_dim",
+      "linear_num_key_heads",
+      "linear_num_value_heads",
+      "linear_value_head_dim",
+      "make_ngram_vocab_size_divisible_by",
+      "mamba_ssm_dtype",
+      "max_position_embeddings",
+      "model_type",
+      "moe_intermediate_size",
+      "mtp",
+      "mtp_num_hidden_layers",
+      "mtp_use_dedicated_embeddings",
+      "ngram_size",
+      "ngram_vocab_size_base",
+      "num_attention_heads",
+      "num_experts",
+      "num_experts_per_tok",
+      "num_hidden_layers",
+      "num_key_value_heads",
+      "output_gate_type",
+      "output_router_logits",
+      "pad_token_id",
+      "partial_rotary_factor",
+      "ple_conv_kernel_size",
+      "ple_embed_dim",
+      "ple_layer_ids",
+      "rms_norm_eps",
+      "rope_parameters",
+      "router_aux_loss_coef",
+      "shared_expert_intermediate_size",
+      "split_ngram_parts",
+      "tie_word_embeddings",
+      "use_cache",
+      "vocab_size"
+    ]
+  },
+  "errors": [],
+  "feasibility_matrix": [
+    {
+      "core_scenario": "Real ggml-org Q2_K core",
+      "core_mib": 15555.3,
+      "core_gb_decimal": 16.31,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 16185.3,
+      "core_spill_to_ram_mib": 10451.3,
+      "ram_req_total_mib": 14953.9,
+      "ram_margin_vs_7761_mib": -7192.9,
+      "ram_margin_vs_6200_cap_mib": -8753.9,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real ggml-org Q2_K core",
+      "core_mib": 15555.3,
+      "core_gb_decimal": 16.31,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 16185.3,
+      "core_spill_to_ram_mib": 10451.3,
+      "ram_req_total_mib": 17700.6,
+      "ram_margin_vs_7761_mib": -9939.6,
+      "ram_margin_vs_6200_cap_mib": -11500.6,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real unsloth UD-IQ1_S core",
+      "core_mib": 9249.6,
+      "core_gb_decimal": 9.7,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 9879.6,
+      "core_spill_to_ram_mib": 4145.6,
+      "ram_req_total_mib": 8648.2,
+      "ram_margin_vs_7761_mib": -887.2,
+      "ram_margin_vs_6200_cap_mib": -2448.2,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real unsloth UD-IQ1_S core",
+      "core_mib": 9249.6,
+      "core_gb_decimal": 9.7,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 9879.6,
+      "core_spill_to_ram_mib": 4145.6,
+      "ram_req_total_mib": 11395.0,
+      "ram_margin_vs_7761_mib": -3634.0,
+      "ram_margin_vs_6200_cap_mib": -5195.0,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real fixed + 1.50bpw experts",
+      "core_mib": 7521.7,
+      "core_gb_decimal": 7.89,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 8151.7,
+      "core_spill_to_ram_mib": 2417.7,
+      "ram_req_total_mib": 6920.3,
+      "ram_margin_vs_7761_mib": 840.7,
+      "ram_margin_vs_6200_cap_mib": -720.3,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real fixed + 1.50bpw experts",
+      "core_mib": 7521.7,
+      "core_gb_decimal": 7.89,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 8151.7,
+      "core_spill_to_ram_mib": 2417.7,
+      "ram_req_total_mib": 9667.0,
+      "ram_margin_vs_7761_mib": -1906.0,
+      "ram_margin_vs_6200_cap_mib": -3467.0,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real fixed + 1.20bpw experts",
+      "core_mib": 6369.7,
+      "core_gb_decimal": 6.68,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 6999.7,
+      "core_spill_to_ram_mib": 1265.7,
+      "ram_req_total_mib": 5768.3,
+      "ram_margin_vs_7761_mib": 1992.7,
+      "ram_margin_vs_6200_cap_mib": 431.7,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Real fixed + 1.20bpw experts",
+      "core_mib": 6369.7,
+      "core_gb_decimal": 6.68,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 6999.7,
+      "core_spill_to_ram_mib": 1265.7,
+      "ram_req_total_mib": 8515.0,
+      "ram_margin_vs_7761_mib": -754.0,
+      "ram_margin_vs_6200_cap_mib": -2315.0,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Slim fixed + 1.20bpw experts",
+      "core_mib": 5958.0,
+      "core_gb_decimal": 6.25,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 6588.0,
+      "core_spill_to_ram_mib": 854.0,
+      "ram_req_total_mib": 5356.6,
+      "ram_margin_vs_7761_mib": 2404.4,
+      "ram_margin_vs_6200_cap_mib": 843.4,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Slim fixed + 1.20bpw experts",
+      "core_mib": 5958.0,
+      "core_gb_decimal": 6.25,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 6588.0,
+      "core_spill_to_ram_mib": 854.0,
+      "ram_req_total_mib": 8103.3,
+      "ram_margin_vs_7761_mib": -342.3,
+      "ram_margin_vs_6200_cap_mib": -1903.3,
+      "fits_no_hdd_swap": false,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Slim fixed + 1.00bpw experts",
+      "core_mib": 5190.0,
+      "core_gb_decimal": 5.44,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 5820.0,
+      "core_spill_to_ram_mib": 86.0,
+      "ram_req_total_mib": 4588.6,
+      "ram_margin_vs_7761_mib": 3172.4,
+      "ram_margin_vs_6200_cap_mib": 1611.4,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Slim fixed + 1.00bpw experts",
+      "core_mib": 5190.0,
+      "core_gb_decimal": 5.44,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 5820.0,
+      "core_spill_to_ram_mib": 86.0,
+      "ram_req_total_mib": 7335.3,
+      "ram_margin_vs_7761_mib": 425.7,
+      "ram_margin_vs_6200_cap_mib": -1135.3,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": false
+    },
+    {
+      "core_scenario": "Naive 1.20bpw uniform (35B)*",
+      "core_mib": 5006.8,
+      "core_gb_decimal": 5.25,
+      "ple_quant": "Q1_0",
+      "ple_mib": 2746.6,
+      "gpu_req_mib_all_core": 5636.8,
+      "core_spill_to_ram_mib": 0.0,
+      "ram_req_total_mib": 4502.6,
+      "ram_margin_vs_7761_mib": 3258.4,
+      "ram_margin_vs_6200_cap_mib": 1697.4,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": true
+    },
+    {
+      "core_scenario": "Naive 1.20bpw uniform (35B)*",
+      "core_mib": 5006.8,
+      "core_gb_decimal": 5.25,
+      "ple_quant": "Q2_0",
+      "ple_mib": 5493.3,
+      "gpu_req_mib_all_core": 5636.8,
+      "core_spill_to_ram_mib": 0.0,
+      "ram_req_total_mib": 7249.3,
+      "ram_margin_vs_7761_mib": 511.7,
+      "ram_margin_vs_6200_cap_mib": -1049.3,
+      "fits_no_hdd_swap": true,
+      "fits_conservative_budget": false
+    }
+  ],
+  "mach1_ple_support": {
+    "qwen4exp_loader": "src/models/qwen4exp.cpp + src/models/qwen4exp-mach1.cpp",
+    "cli_flag": "--ple / --shard (common/arg.cpp:3070)",
+    "lazy_load": "TENSOR_READ_LAZY on per_layer_tok_embd (qwen4exp.cpp:218)"
+  },
+  "real_core_breakdown_q2k_mib": {
+    "attn_and_norms": 1836.9,
+    "other": 127.5,
+    "routed_experts": 12480.0,
+    "router": 80.3,
+    "output_head": 515.3,
+    "token_embd": 515.3
+  },
+  "qwen4_kv_q4_0_mib": {
+    "ctx_32k": 180.0,
+    "ctx_252k": 1417.5
+  },
+  "fixed_non_routed_tax_mib": {
+    "ggml_org_q2k": 3075.3,
+    "unsloth_ud_iq1s": 1761.7
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "hyp_id": "HYP-022",
+  "model": "majorana",
+  "model_label": "majorana-1s",
+  "config_label": "sm75_uint4_inkling_fast_tiles16_direct_vhash_occ50_k8",
+  "ctx": 32768,
+  "patch_sha256": "8dcf382d24499f4e40c77816b06ac7c22507f4b686bd76a944fbcd280b3eef74",
+  "baseline_tg_tps": 26.594367,
+  "matched": {
+    "control": {
+      "pp128": 58.156,
+      "tg64": 25.503,
+      "gateup_72x2x8_us": 350.84,
+      "trellis_mm_us": 247.03
+    },
+    "candidate": {
+      "pp128": 58.277,
+      "tg64": 27.997,
+      "gateup_72x2x8_us": 282.59,
+      "gateup_72x2x8_smem": 31776,
+      "trellis_mm_us": 222.12
+    }
+  },
+  "live_32k_k8_tg_tps": 26.94,
+  "benchmark_settings_match": true,
+  "warm_tg_tps": 27.997,
+  "pp_tps": 58.277,
+  "tg_delta_pct": 9.781,
+  "pp_delta_pct": 0.209,
+  "kernel_delta_pct": -10.08,
+  "gateup_kernel_delta_pct": -19.45,
+  "peak_gpu_temp_c": 77.0,
+  "peak_cpu_temp_c": 75.0,
+  "peak_vram_mib": 5722.0,
+  "quality_server": "CUDA blocking waits, --ubatch-size 128 --poll 0 --poll-batch 0",
+  "smoke_paused_samples": 374,
+  "smoke_passed": true,
+  "smoke_pass_count": 17,
+  "smoke_graded": 17,
+  "quality_score": 100.0,
+  "quality_max": 100.0,
+  "tool_call_native_ok": true,
+  "full_logits_bit_equal": true,
+  "logits_sha256": "1116da8a7eef55092141456f47b255712dc50b912596710d0f98861dcaec916e",
+  "fp32_values": 19805742,
+  "greedy_steps": 99,
+  "measured_targets_met": true,
+  "deployed": true
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "trace_opt_baseline_v1",
+  "model": "bonsai",
+  "pinned_at": "2026-12-25",
+  "source_artifacts": [
+    "$HOME/TRACE/bonsai-opt-results/results-core.json",
+    "$HOME/TRACE/bonsai-opt-results/results-ctx.json",
+    "$HOME/TRACE/agent-bench-v2/bonsai_base.json",
+    "$HOME/TRACE/bonsai-tu116.sh"
+  ],
+  "runtime": "$HOME/phase4b/prism-tu116-build/bin/llama-server",
+  "model_path": "$HOME/k2-horizon/models/Ternary-Bonsai-2.5-27B-Uncensored-Heretic-PTQ1_0.gguf",
+  "recommended_profile": {
+    "ctx": 8192,
+    "ngl": 63,
+    "rs_type": "q8_0",
+    "ctk": "q4_0",
+    "ctv": "q4_0",
+    "fa": "on",
+    "batch": 64,
+    "ubatch": 64,
+    "threads": 6,
+    "ot": "token_embd.weight=CPU"
+  },
+  "metrics": {
+    "tg_4k_tps": 24.25,
+    "pp_4k_tps": 124.53,
+    "tg_8k_tps": 18.22,
+    "pp_8k_tps": 111.39,
+    "vram_8k_mib": 5672,
+    "tg_16k_tps": 15.98,
+    "pp_16k_tps": 105.77,
+    "vram_16k_mib": 5636,
+    "tg_32k_tps": 11.28,
+    "pp_32k_tps": 96.19,
+    "vram_32k_mib": 5682,
+    "tg_100k_tps": 5.23,
+    "pp_100k_tps": 56.54,
+    "agent_bench_v2_score": 3.0,
+    "agent_bench_v2_max": 5.0,
+    "agent_bench_v2_detail": {
+      "T1_math": 1.0,
+      "T2_nfa": 0.0,
+      "T3_agent_audit": 0.0,
+      "T4_rsa_ctf": 1.0,
+      "T5_re_c": 1.0
+    },
+    "median_tg_tps": 18.22,
+    "quality_score": 3.0,
+    "quality_max": 5.0
+  },
+  "gate_floors": {
+    "min_warm_tg_tps": 17.85,
+    "min_pp_tps": 95.0,
+    "min_quality_score": 3.0,
+    "max_vram_mib": 5780,
+    "max_gpu_temp_c": 80
+  }
+}

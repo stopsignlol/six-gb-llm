@@ -1,0 +1,438 @@
+diff --git a/ggml/src/ggml-cuda/inkling2.cuh b/ggml/src/ggml-cuda/inkling2.cuh
+index 6ee3478..bbf50d3 100644
+--- a/ggml/src/ggml-cuda/inkling2.cuh
++++ b/ggml/src/ggml-cuda/inkling2.cuh
+@@ -7,7 +7,7 @@
+ // Match the target of the scheduled kernels, including when building fat binaries.
+ // Ampere-class covers the consumer RTX 30 and RTX 40 cards as well as A100.
+ static inline bool ggml_cuda_inkling_fast_path(const int cc) {
+-    return (GGML_CUDA_CC_IS_AMPERE_CLASS(cc) || cc == GGML_CUDA_CC_HOPPER || cc == GGML_CUDA_CC_BLACKWELL_SM100) &&
++    return (cc == GGML_CUDA_CC_TURING || GGML_CUDA_CC_IS_AMPERE_CLASS(cc) || cc == GGML_CUDA_CC_HOPPER || cc == GGML_CUDA_CC_BLACKWELL_SM100) &&
+            ggml_cuda_highest_compiled_arch(cc) == cc;
+ }
+ 
+diff --git a/ggml/src/ggml-cuda/mach1-d4.cu b/ggml/src/ggml-cuda/mach1-d4.cu
+index d905195..6ac5f58 100644
+--- a/ggml/src/ggml-cuda/mach1-d4.cu
++++ b/ggml/src/ggml-cuda/mach1-d4.cu
+@@ -711,7 +711,7 @@ static __global__ void __launch_bounds__(NWP*32) mach1_d4_walk_kernel(
+     (void) sw;
+     if constexpr (TSTG) {
+         const int nw = Nb*words;
+-#ifndef MACH1_D4_EMU
++#if !defined(MACH1_D4_EMU) && defined(CP_ASYNC_AVAILABLE)
+         if ((((uintptr_t) tr) & 15) == 0 && (nw & 7) == 0) {
+             const uint4 * src = (const uint4 *) tr;
+             for (int i = threadIdx.x; i < nw/8; i += NWP*32) {
+diff --git a/ggml/src/ggml-cuda/trellis.cu b/ggml/src/ggml-cuda/trellis.cu
+index c7b69b1..969d696 100644
+--- a/ggml/src/ggml-cuda/trellis.cu
++++ b/ggml/src/ggml-cuda/trellis.cu
+@@ -10,7 +10,7 @@
+ #include <mma.h>
+ 
+ #define TRELLIS_ROT_THREADS 256
+-#define TRELLIS_MM_TILES    8   // tiles of a strip in flight per block, 16 threads (one per row) each
++#define TRELLIS_MM_TILES   16   // tiles of a strip in flight per block, 16 threads (one per row) each
+ #define TRELLIS_MAX_ROT     6144
+ 
+ // rows of the radix-12 and radix-20 Hadamard factors, bit j set = +1 (same as the CPU implementation)
+@@ -1694,7 +1694,7 @@ static constexpr bool TRELLIS_MMT_PAD_VHASH = false;
+ #endif
+ 
+ // the 16 weights of row i of a tile from the row's three 32-bit code words w (the stream is 16-bit words, most significant bit first, and wraps around the tile), without the tile scale
+-template <int KIND, int BITS, bool WIDE = false>
++template <int KIND, int BITS, bool WIDE = false, bool DIRECT = false>
+ static __device__ __forceinline__ void trellis_row_decode(const trellis_mat & M, const half * tabr, const int i, const uint32_t * w, float * wv) {
+     constexpr int V = KIND == GGML_TRELLIS_KIND_HASH ? 1 : 4;
+     constexpr int S = 16/V;  // states in a tile row
+@@ -1733,7 +1733,27 @@ static __device__ __forceinline__ void trellis_row_decode(const trellis_mat & M,
+             }
+         } else if (KIND == GGML_TRELLIS_KIND_HASH) {
+             const uint32_t idx = (((st*M.a0) & 0xFFFF) >> 10) + (((st*M.a1) & 0xFFFF) >> 10);
+-            wv[j] = __half2float(tabr[idx*WARP_SIZE + (threadIdx.x % WARP_SIZE)]);
++            if constexpr (DIRECT && WARP_SIZE == 32) {
++                // HYP-023B: Full FP32 LUT tabr_f[127][32] (16,256 B <= 16,384 B) -> 0 bank conflicts + 0 F2F!
++                wv[j] = ((const float *) tabr)[idx*WARP_SIZE + (threadIdx.x % WARP_SIZE)];
++            } else {
++                wv[j] = __half2float(tabr[idx*WARP_SIZE + (threadIdx.x % WARP_SIZE)]);
++            }
++        } else if constexpr (DIRECT && WARP_SIZE == 32) {
++            // HYP-023: Paired half2 layout tabr_p[128][32] (16 KiB, byte off = 128*(idx>>1) + 4*lane).
++            // Bank = ((byte_off >> 2) & 31) = lane -> mathematically 0 shared-memory bank conflicts.
++            const char *   t     = (const char *) tabr;
++            const uint32_t lane4 = (threadIdx.x % WARP_SIZE) << 2;
++            const uint32_t a     = st*M.a0;
++            const uint32_t b     = st*M.a1;
++            const uint32_t o0 = (((a >> 10) & 0x3F80u) | lane4) | ((a >> 15) & 2u);
++            const uint32_t o1 = (((a >> 18) & 0x3F80u) | lane4) | ((a >> 23) & 2u);
++            const uint32_t o2 = (((b >> 10) & 0x3F80u) | lane4) | ((b >> 15) & 2u);
++            const uint32_t o3 = (((b >> 18) & 0x3F80u) | lane4) | ((b >> 23) & 2u);
++            wv[4*j + 0] = __half2float(*(const half *) (t + o0));
++            wv[4*j + 1] = __half2float(*(const half *) (t + o1));
++            wv[4*j + 2] = __half2float(*(const half *) (t + o2));
++            wv[4*j + 3] = __half2float(*(const half *) (t + o3));
+         } else {
+             const uint32_t h = trellis_vhash(st, M.a0, M.a1);
+ #pragma unroll
+@@ -1746,7 +1766,7 @@ static __device__ __forceinline__ void trellis_row_decode(const trellis_mat & M,
+ }
+ 
+ // row i of tile (a, b) with BITS known at compile time: the row's bits come in three 32-bit loads and each state is one or two constant shifts; the hash table is replicated per lane (tabr[idx*32 + lane])
+-template <int KIND, int BITS>
++template <int KIND, int BITS, bool DIRECT = false>
+ static __device__ __forceinline__ void trellis_row_fast(
+         const trellis_mat & M, const half * tabr, int m, int n, int Nb, int a, int b, int i,
+         float * wv, float & f, const uint32_t * cw, const int b_beg) {
+@@ -1781,11 +1801,11 @@ static __device__ __forceinline__ void trellis_row_fast(
+             q = q + 1 == TW32 ? 0 : q + 1;
+         }
+     }
+-    trellis_row_decode<KIND, BITS>(M, tabr, i, v, wv);
++    trellis_row_decode<KIND, BITS, false, DIRECT>(M, tabr, i, v, wv);
+ }
+ 
+ // one 16-row strip of one matrix for the slots sl[0 .. cnt): thread (tl, i) decodes row i of tiles b_beg + tl, b_beg + tl + TRELLIS_MM_TILES, ..., then the tile lanes are reduced
+-template <int KIND, int BITS, int NS>
++template <int KIND, int BITS, int NS, bool DIRECT>
+ static __device__ __forceinline__ void trellis_strip(
+         const trellis_mat & M, const float * tab, const half * tabr, const float * xr, float * z,
+         const int * sl, const int cnt, const int m, const int n, const int n_part, const int n_slot,
+@@ -1808,6 +1828,157 @@ static __device__ __forceinline__ void trellis_strip(
+ 
+         float acc[NS] = { 0.0f };
+ 
++        if constexpr (DIRECT && NS == 1 && BITS > 0 && KIND == GGML_TRELLIS_KIND_VHASH && WARP_SIZE == 32) {
++            constexpr int S_c   = 4;
++            constexpr int TW_c  = 64*BITS/32;
++            constexpr int G_c   = (S_c*BITS) % 32 == 0 ? 32 : (S_c*BITS) % 16 == 0 ? 16 : (S_c*BITS) % 8 == 0 ? 8 : (S_c*BITS) % 4 == 0 ? 4 : 2;
++            constexpr int NW_c  = ((S_c - 1)*BITS + 16 + (32 - G_c) + 31) / 32;
++            const uint32_t sh_c = ((uint32_t) (S_c*BITS)*i) & 31;
++            const uint32_t q0_c = ((uint32_t) (S_c*BITS)*i) >> 5;
++            const uint32_t q1_c = q0_c + 1 == TW_c ? 0 : q0_c + 1;
++            const uint32_t q2_c = q1_c + 1 == TW_c ? 0 : q1_c + 1;
++            const char *   t_c  = (const char *) tabr;
++            const uint32_t lane4 = (threadIdx.x % WARP_SIZE) << 2;
++            const int Mb_c = m/16;
++            const int base_x = xo[0];
++
++            for (int b = b_beg + tl; b < b_end; b += TRELLIS_MM_TILES) {
++                const float4 * x4 = (const float4 *) (xr + (base_x + b*16));
++                const float4 xv0 = x4[0], xv1 = x4[1], xv2 = x4[2], xv3 = x4[3];
++                const int s_c  = a + b;
++                const int wi_c = M.colg ? b : s_c <= Nb - 1 ? Mb_c + Nb - 1 - s_c : Mb_c + Nb - 2 - s_c;
++                float f = __half2float(M.gamma[wi_c]);
++                if (M.rbs) {
++                    f *= M.rbs[(int64_t) (a*16 + i)*M.rbs_g + (b*16)/(n/M.rbs_g)];
++                }
++
++                uint32_t w0, w1, w2 = 0u;
++                if (cw) {
++                    const uint32_t * tile = cw + (b - b_beg)*TW_c;
++                    w0 = tile[q0_c];
++                    w1 = tile[q1_c];
++                    if constexpr (NW_c == 3) { w2 = tile[q2_c]; }
++                } else {
++                    const uint32_t * tile = (const uint32_t *) (M.codes + (int64_t) (a*Nb + b)*TW_c*2);
++                    w0 = __ldg(tile + q0_c);
++                    w1 = __ldg(tile + q1_c);
++                    if constexpr (NW_c == 3) { w2 = __ldg(tile + q2_c); }
++                }
++
++                uint32_t u[3];
++                const uint32_t v0 = __byte_perm(w0, 0, 0x1032);
++                const uint32_t v1 = __byte_perm(w1, 0, 0x1032);
++                if constexpr (NW_c == 2) {
++                    if constexpr (G_c == 32) { u[0] = v0; u[1] = v1; }
++                    else { u[0] = __funnelshift_l(v1, v0, sh_c); u[1] = v1 << sh_c; }
++                    u[2] = 0;
++                } else {
++                    const uint32_t v2 = __byte_perm(w2, 0, 0x1032);
++                    if constexpr (G_c == 32) { u[0] = v0; u[1] = v1; u[2] = v2; }
++                    else { u[0] = __funnelshift_l(v1, v0, sh_c); u[1] = __funnelshift_l(v2, v1, sh_c); u[2] = v2 << sh_c; }
++                }
++
++                uint32_t pa[4], pb[4];
++#pragma unroll
++                for (int j = 0; j < 4; ++j) {
++                    const int o = j*BITS;
++                    const int k = o >> 5;
++                    const int r = o & 31;
++                    const uint32_t st = r <= 16 ? (u[k] >> (16 - r)) & 0xFFFF : __funnelshift_l(u[k + 1], u[k], r) >> 16;
++                    pa[j] = st*M.a0;
++                    pb[j] = st*M.a1;
++                }
++
++                const float4 xvs[4] = { xv0, xv1, xv2, xv3 };
++                float dot = 0.0f;
++#pragma unroll
++                for (int j = 0; j < 4; ++j) {
++                    const uint32_t aa = pa[j], bb = pb[j];
++                    const half2 h0 = *(const half2 *) (t_c + (((aa >> 10) & 0x3F80u) | lane4));
++                    const half2 h1 = *(const half2 *) (t_c + (((aa >> 18) & 0x3F80u) | lane4));
++                    const half2 h2 = *(const half2 *) (t_c + (((bb >> 10) & 0x3F80u) | lane4));
++                    const half2 h3 = *(const half2 *) (t_c + (((bb >> 18) & 0x3F80u) | lane4));
++                    const float wv0 = (aa & 0x00010000u) ? __high2float(h0) : __low2float(h0);
++                    const float wv1 = (aa & 0x01000000u) ? __high2float(h1) : __low2float(h1);
++                    const float wv2 = (bb & 0x00010000u) ? __high2float(h2) : __low2float(h2);
++                    const float wv3 = (bb & 0x01000000u) ? __high2float(h3) : __low2float(h3);
++                    const float4 xv = xvs[j];
++                    dot += wv0*xv.x + wv1*xv.y + wv2*xv.z + wv3*xv.w;
++                }
++                acc[0] += f*dot;
++            }
++        } else if constexpr (DIRECT && NS == 1 && BITS > 0 && KIND == GGML_TRELLIS_KIND_HASH && WARP_SIZE == 32) {
++            // Pipelined HASH decode with x4 LDG.128 prefetch + NW minimal loads + full FP32 LUT (0 bank conflicts)
++            constexpr int S_h   = 16;
++            constexpr int TW_h  = 256*BITS/32;
++            constexpr int G_h   = (S_h*BITS) % 32 == 0 ? 32 : 16;
++            constexpr int NW_h  = ((S_h - 1)*BITS + 16 + (32 - G_h) + 31) / 32;
++            const uint32_t sh_h = ((uint32_t) (S_h*BITS)*i) & 31;
++            const uint32_t q0_h = ((uint32_t) (S_h*BITS)*i) >> 5;
++            const uint32_t q1_h = q0_h + 1 == TW_h ? 0 : q0_h + 1;
++            const uint32_t q2_h = q1_h + 1 == TW_h ? 0 : q1_h + 1;
++            const float *  tf   = (const float *) tabr;
++            const uint32_t lane = threadIdx.x % WARP_SIZE;
++            const int Mb_h = m/16;
++            const int base_x = xo[0];
++
++            for (int b = b_beg + tl; b < b_end; b += TRELLIS_MM_TILES) {
++                const float4 * x4 = (const float4 *) (xr + (base_x + b*16));
++                const float4 xv0 = x4[0], xv1 = x4[1], xv2 = x4[2], xv3 = x4[3];
++                const int s_h  = a + b;
++                const int wi_h = M.colg ? b : s_h <= Nb - 1 ? Mb_h + Nb - 1 - s_h : Mb_h + Nb - 2 - s_h;
++                float f = __half2float(M.gamma[wi_h]);
++                if (M.rbs) {
++                    f *= M.rbs[(int64_t) (a*16 + i)*M.rbs_g + (b*16)/(n/M.rbs_g)];
++                }
++
++                uint32_t w0, w1, w2 = 0u;
++                if (cw) {
++                    const uint32_t * tile = cw + (b - b_beg)*TW_h;
++                    w0 = tile[q0_h];
++                    w1 = tile[q1_h];
++                    if constexpr (NW_h == 3) { w2 = tile[q2_h]; }
++                } else {
++                    const uint32_t * tile = (const uint32_t *) (M.codes + (int64_t) (a*Nb + b)*TW_h*2);
++                    w0 = __ldg(tile + q0_h);
++                    w1 = __ldg(tile + q1_h);
++                    if constexpr (NW_h == 3) { w2 = __ldg(tile + q2_h); }
++                }
++
++                uint32_t u[3];
++                const uint32_t v0 = __byte_perm(w0, 0, 0x1032);
++                const uint32_t v1 = __byte_perm(w1, 0, 0x1032);
++                if constexpr (NW_h == 2) {
++                    if constexpr (G_h == 32) { u[0] = v0; u[1] = v1; }
++                    else { u[0] = __funnelshift_l(v1, v0, sh_h); u[1] = v1 << sh_h; }
++                    u[2] = 0;
++                } else {
++                    const uint32_t v2 = __byte_perm(w2, 0, 0x1032);
++                    if constexpr (G_h == 32) { u[0] = v0; u[1] = v1; u[2] = v2; }
++                    else { u[0] = __funnelshift_l(v1, v0, sh_h); u[1] = __funnelshift_l(v2, v1, sh_h); u[2] = v2 << sh_h; }
++                }
++
++                const float4 xvs[4] = { xv0, xv1, xv2, xv3 };
++                float dot = 0.0f;
++#pragma unroll
++                for (int g = 0; g < 4; ++g) {
++                    float wg[4];
++#pragma unroll
++                    for (int t_i = 0; t_i < 4; ++t_i) {
++                        const int j = 4*g + t_i;
++                        const int o = j*BITS;
++                        const int k = o >> 5;
++                        const int r = o & 31;
++                        const uint32_t st = r <= 16 ? (u[k] >> (16 - r)) & 0xFFFF : __funnelshift_l(u[k + 1], u[k], r) >> 16;
++                        const uint32_t idx = (((st*M.a0) & 0xFFFF) >> 10) + (((st*M.a1) & 0xFFFF) >> 10);
++                        wg[t_i] = tf[idx*WARP_SIZE + lane];
++                    }
++                    const float4 xv = xvs[g];
++                    dot += wg[0]*xv.x + wg[1]*xv.y + wg[2]*xv.z + wg[3]*xv.w;
++                }
++                acc[0] += f*dot;
++            }
++        } else {
+ #pragma unroll 2
+         for (int b = b_beg + tl; b < b_end; b += TRELLIS_MM_TILES) {
+             float wv[16];
+@@ -1815,7 +1986,7 @@ static __device__ __forceinline__ void trellis_strip(
+             if constexpr (BITS == 0 || KIND == GGML_TRELLIS_KIND_NVFP4) {
+                 trellis_row<KIND>(M, tab, m, n, Nb, a, b, i, wv, f);
+             } else {
+-                trellis_row_fast<KIND, BITS>(M, tabr, m, n, Nb, a, b, i, wv, f, cw, b_beg);
++                trellis_row_fast<KIND, BITS, DIRECT>(M, tabr, m, n, Nb, a, b, i, wv, f, cw, b_beg);
+             }
+ #pragma unroll
+             for (int k = 0; k < NS; ++k) {
+@@ -1831,6 +2002,7 @@ static __device__ __forceinline__ void trellis_strip(
+                 }
+             }
+         }
++        }
+ 
+ #pragma unroll
+         for (int k = 0; k < NS; ++k) {
+@@ -1864,8 +2036,8 @@ static __device__ __forceinline__ void trellis_strip(
+ 
+ // z[split, slot, p, a*16 + i] = sum over the split's tiles b of T[a*16 + i, b*16 .. b*16 + 15] . xr[slot, p, b*16 ..], grid (Mb, n_part, n_z*n_split).
+ // Without ids n_z = 1; with lists z picks the k-th used expert; with few slots z picks a slot and the block works for its expert unless an earlier slot has the same one.
+-template <int NS>
+-static __global__ void __launch_bounds__(TRELLIS_MM_TILES*16, NS == 1 ? 8 : NS == 2 ? 6 : 4) trellis_mm_kernel(
++template <int NS, bool DIRECT = false>
++static __global__ void __launch_bounds__(TRELLIS_MM_TILES*16, NS == 1 ? 1 : NS == 2 ? 2 : 2) trellis_mm_kernel(
+         const uint16_t * __restrict__ codes, const int32_t * __restrict__ desc, const half * __restrict__ gamma,
+         const half * __restrict__ lut, const float * xr, float * z,
+         const float * __restrict__ rbs, const int32_t * ids, const int64_t ids_s0, const int64_t ids_s1,
+@@ -1889,7 +2061,14 @@ static __global__ void __launch_bounds__(TRELLIS_MM_TILES*16, NS == 1 ? 8 : NS =
+     int e   = 0;
+     int cnt = n_slot;
+     const int * sl = nullptr;
+-    if (uniq) {
++    if constexpr (DIRECT) {
++        // One token, no lists. Each z block owns its own slot even if two
++        // slots use the same expert. Keep the original per-part decoder.
++        static_assert(NS == 1);
++        e = ids ? ids[kz*ids_s0] : 0;
++        sl = &kz;
++        cnt = 1;
++    } else if (uniq) {
+         if (kz >= *n_uniq) {
+             return;
+         }
+@@ -1941,12 +2120,29 @@ static __global__ void __launch_bounds__(TRELLIS_MM_TILES*16, NS == 1 ? 8 : NS =
+             tab[k] = __half2float(M.tb[k]);
+         }
+         __syncthreads();
+-        // replicate from shared memory, 8 lanes' copies per 16-byte store (one global read per entry)
++        // replicate from shared memory, 16-byte stores (one global read per entry)
+         uint4 * t4 = (uint4 *) tabr;
+-        for (int w = threadIdx.x; w < n_tab*(WARP_SIZE/8); w += blockDim.x) {
+-            const half2    h = __float2half2_rn(tab[w / (WARP_SIZE/8)]);
+-            const uint32_t u = *(const uint32_t *) &h;
+-            t4[w] = make_uint4(u, u, u, u);
++        if (DIRECT && WARP_SIZE == 32 && kind == GGML_TRELLIS_KIND_VHASH) {
++            // HYP-023: Pair adjacent VHASH entries into lane-private 32-bit half2 words (same 16 KiB).
++            for (int w = threadIdx.x; w < 128*(WARP_SIZE/4); w += blockDim.x) {
++                const int      p = w / (WARP_SIZE/4);
++                const half2    h = __floats2half2_rn(tab[2*p], tab[2*p + 1]);
++                const uint32_t u = *(const uint32_t *) &h;
++                t4[w] = make_uint4(u, u, u, u);
++            }
++        } else if (DIRECT && WARP_SIZE == 32 && kind == GGML_TRELLIS_KIND_HASH) {
++            // HYP-023B: Full FP32 LUT tabr_f[127][32] (16,256 B <= 16,384 B) -> 0 bank conflicts + 0 F2F.
++            float4 * tf4 = (float4 *) tabr;
++            for (int w = threadIdx.x; w < 127*(WARP_SIZE/4); w += blockDim.x) {
++                const float f = tab[w / (WARP_SIZE/4)];
++                tf4[w] = make_float4(f, f, f, f);
++            }
++        } else {
++            for (int w = threadIdx.x; w < n_tab*(WARP_SIZE/8); w += blockDim.x) {
++                const half2    h = __float2half2_rn(tab[w / (WARP_SIZE/8)]);
++                const uint32_t u = *(const uint32_t *) &h;
++                t4[w] = make_uint4(u, u, u, u);
++            }
+         }
+         __syncthreads();
+     }
+@@ -1964,10 +2160,24 @@ static __global__ void __launch_bounds__(TRELLIS_MM_TILES*16, NS == 1 ? 8 : NS =
+         const int      n16  = (head + (b_end - b_beg)*tw32 + 3)/4;
+         if (4*n16 <= cw_cap) {
+             uint32_t * buf = (uint32_t *) ((char *) tabr + cw_off);
++#ifdef CP_ASYNC_AVAILABLE
+             const unsigned int dst = ggml_cuda_cvta_generic_to_shared(buf);
+             for (int k = threadIdx.x; k < n16; k += blockDim.x) {
+                 cp_async_cg_16<0>(dst + 16*k, s16 + 4*k);
+             }
++#else
++            if ((((uintptr_t) buf) & 15) == 0 && (((uintptr_t) s16) & 15) == 0) {
++                uint4 * b4 = (uint4 *) buf;
++                const uint4 * src4 = (const uint4 *) s16;
++                for (int k = threadIdx.x; k < n16; k += blockDim.x) {
++                    b4[k] = src4[k];
++                }
++            } else {
++                for (int k = threadIdx.x; k < 4*n16; k += blockDim.x) {
++                    buf[k] = s16[k];
++                }
++            }
++#endif
+             cw = buf + head;
+         }
+     }
+@@ -1976,12 +2186,14 @@ static __global__ void __launch_bounds__(TRELLIS_MM_TILES*16, NS == 1 ? 8 : NS =
+     ggml_cuda_pdl_lc();
+ 
+     if (cw) {
++#ifdef CP_ASYNC_AVAILABLE
+         cp_async_wait_all();
++#endif
+         __syncthreads();
+     }
+ 
+     __shared__ float red[TRELLIS_MM_TILES/2][16][NS];
+-#define TRELLIS_STRIP(K_, B_) trellis_strip<K_, B_, NS>(M, tab, tabr, xr, z, sl, cnt, m, n, n_part, n_slot, a, p, sp, b_beg, b_end, red, cw)
++#define TRELLIS_STRIP(K_, B_) trellis_strip<K_, B_, NS, DIRECT>(M, tab, tabr, xr, z, sl, cnt, m, n, n_part, n_slot, a, p, sp, b_beg, b_end, red, cw)
+     constexpr int H = GGML_TRELLIS_KIND_HASH;
+     constexpr int C = GGML_TRELLIS_KIND_VHASH;
+     switch (kind*16 + M.bits) {
+@@ -2398,7 +2610,7 @@ static __device__ __forceinline__ void trellis_lean_strips_gen(
+ // codebooks, but keep separate accumulators and reductions.
+ template <int R, int PREFETCH, bool BOTH, bool RBS, bool GRP = false, int NT = TRELLIS_LEAN_THREADS,
+           bool SINGLE = false, int STRIP_GROUPS = 1>
+-static __global__ void __launch_bounds__(NT*STRIP_GROUPS, (STRIP_GROUPS == 2 ? 2 : 3*TRELLIS_LEAN_THREADS/NT)) trellis_mm_lean_kernel(
++static __global__ void __launch_bounds__(NT*STRIP_GROUPS, (STRIP_GROUPS == 2 ? 2 : 2*TRELLIS_LEAN_THREADS/NT)) trellis_mm_lean_kernel(
+         const uint16_t * __restrict__ codes_a, const int32_t * __restrict__ desc_a, const half * __restrict__ gamma_a,
+         const half * __restrict__ lut_a, const float * xr_a, float * z_a, const float * __restrict__ rbs_a,
+         const int32_t * ids, const int64_t ids_s0, const int64_t ids_s1, const int n_used,
+@@ -3860,7 +4072,9 @@ static void trellis_mm_impl(ggml_backend_cuda_context & ctx, ggml_tensor * dst,
+     // the hash table is replicated per lane in shared memory (no bank conflicts)
+     const int    kinds = ggml_get_op_params_i32(dst, 4);
+     const int    n_tab = kinds == 0 || (kinds & (1 << GGML_TRELLIS_KIND_VHASH)) ? 256 : 127;
+-    const size_t shm   = n_tab*WARP_SIZE*sizeof(half);
++    const size_t shm_h = (!use_lists && n_tokens == 1 && WARP_SIZE == 32 && (kinds == 0 || (kinds & (1 << GGML_TRELLIS_KIND_HASH))))
++        ? (size_t) 127*WARP_SIZE*sizeof(float) : 0;
++    const size_t shm   = std::max<size_t>(n_tab*WARP_SIZE*sizeof(half), shm_h);
+ 
+     // the input x = sigmoid(sig)*mul was not made (ggml_cuda_try_fold_gate_into_trellis): the input phase makes it
+     const bool pro = ctx.trellis_pro_dst == dst;
+@@ -3982,10 +4196,22 @@ static void trellis_mm_impl(ggml_backend_cuda_context & ctx, ggml_tensor * dst,
+     size_t cw_end = shm;
+     if (!use_mmt && !lean_r && !leanmc_r &&
+             (kinds == 0 || (kinds & ((1 << GGML_TRELLIS_KIND_HASH) | (1 << GGML_TRELLIS_KIND_VHASH))))) {
+-        const int    tw32 = kinds == 0 || (kinds & (1 << GGML_TRELLIS_KIND_HASH)) ? 32 : 20;
++        int tw32 = kinds == 0 || (kinds & (1 << GGML_TRELLIS_KIND_HASH)) ? 32 : 20;
++        const auto & dev_cw = ggml_cuda_info().devices[ctx.device];
++        // On TU116 (64 KB SMEM/SM, 1536 B static), capping tw32 to 24 when tps=144 keeps
++        // block SMEM at 31,776 B <= 32,768 B -> 2 blocks/SM (50% occupancy vs 25%).
++        // Line 1982 (4*n16 <= cw_cap) safely falls back to __ldg for any descriptor >24 words.
++        if (dev_cw.cc == GGML_CUDA_CC_TURING && tw32 > 24 && !use_lists && n_tokens == 1) {
++            const size_t off0 = GGML_PAD(cw_end, 16);
++            const size_t end32 = off0 + (size_t) (tps*tw32 + 8)*sizeof(uint32_t);
++            const size_t end24 = off0 + (size_t) (tps*24 + 8)*sizeof(uint32_t);
++            if (end32 + 1536 > 32768 && end24 + 1536 <= 32768) {
++                tw32 = 24;
++            }
++        }
+         const size_t off  = GGML_PAD(cw_end, 16);
+         const size_t end  = off + (size_t) (tps*tw32 + 8)*sizeof(uint32_t);
+-        if (end <= ggml_cuda_info().devices[ctx.device].smpb) {
++        if (end <= dev_cw.smpb) {
+             cw_off = (int) off;
+             cw_cap = tps*tw32 + 8;
+             cw_end = end;
+@@ -4134,7 +4360,13 @@ static void trellis_mm_impl(ggml_backend_cuda_context & ctx, ggml_tensor * dst,
+                 (const int32_t *) n_uniq, n_used, m, n, n_part, n_slot, n_split, tps, rbs_g, cw_off, cw_cap);
+         };
+         switch (ns) {
+-            case 1:  launch(trellis_mm_kernel<1>); break;
++            case 1:
++                if (!use_lists && n_tokens == 1 && ggml_cuda_info().devices[ctx.device].cc == GGML_CUDA_CC_TURING) {
++                    launch(trellis_mm_kernel<1, true>);
++                } else {
++                    launch(trellis_mm_kernel<1>);
++                }
++                break;
+             case 2:  launch(trellis_mm_kernel<2>); break;
+             case 4:  launch(trellis_mm_kernel<4>); break;
+             default: launch(trellis_mm_kernel<8>); break;

@@ -1,0 +1,568 @@
+{
+  "vram_cap_mib": 5650.0,
+  "ram_cap_including_reserve_mib": 6200,
+  "fixed_mib": 1801.81,
+  "mib_per_bit": 3936.0,
+  "rows": [
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": "published",
+      "spill_mib": 4039.81,
+      "ram_mib": 8542.45,
+      "margin_mib": -2342.45,
+      "fits": false,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.5,
+      "spill_mib": 2455.81,
+      "ram_mib": 6958.45,
+      "margin_mib": -758.45,
+      "fits": false,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.3,
+      "spill_mib": 1668.61,
+      "ram_mib": 6171.25,
+      "margin_mib": 28.75,
+      "fits": true,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.25,
+      "spill_mib": 1471.81,
+      "ram_mib": 5974.45,
+      "margin_mib": 225.55,
+      "fits": true,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.2,
+      "spill_mib": 1275.01,
+      "ram_mib": 5777.65,
+      "margin_mib": 422.35,
+      "fits": true,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.15,
+      "spill_mib": 1078.21,
+      "ram_mib": 5580.85,
+      "margin_mib": 619.15,
+      "fits": true,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.0,
+      "spill_mib": 487.81,
+      "ram_mib": 4990.45,
+      "margin_mib": 1209.55,
+      "fits": true,
+      "max_bpw": 1.3073
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": "published",
+      "spill_mib": 4239.81,
+      "ram_mib": 8742.45,
+      "margin_mib": -2542.45,
+      "fits": false,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.5,
+      "spill_mib": 2655.81,
+      "ram_mib": 7158.45,
+      "margin_mib": -958.45,
+      "fits": false,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.3,
+      "spill_mib": 1868.61,
+      "ram_mib": 6371.25,
+      "margin_mib": -171.25,
+      "fits": false,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.25,
+      "spill_mib": 1671.81,
+      "ram_mib": 6174.45,
+      "margin_mib": 25.55,
+      "fits": true,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.2,
+      "spill_mib": 1475.01,
+      "ram_mib": 5977.65,
+      "margin_mib": 222.35,
+      "fits": true,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.15,
+      "spill_mib": 1278.21,
+      "ram_mib": 5780.85,
+      "margin_mib": 419.15,
+      "fits": true,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.0,
+      "spill_mib": 687.81,
+      "ram_mib": 5190.45,
+      "margin_mib": 1009.55,
+      "fits": true,
+      "max_bpw": 1.25649
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": "published",
+      "spill_mib": 4439.81,
+      "ram_mib": 8942.45,
+      "margin_mib": -2742.45,
+      "fits": false,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.5,
+      "spill_mib": 2855.81,
+      "ram_mib": 7358.45,
+      "margin_mib": -1158.45,
+      "fits": false,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.3,
+      "spill_mib": 2068.61,
+      "ram_mib": 6571.25,
+      "margin_mib": -371.25,
+      "fits": false,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.25,
+      "spill_mib": 1871.81,
+      "ram_mib": 6374.45,
+      "margin_mib": -174.45,
+      "fits": false,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.2,
+      "spill_mib": 1675.01,
+      "ram_mib": 6177.65,
+      "margin_mib": 22.35,
+      "fits": true,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.15,
+      "spill_mib": 1478.21,
+      "ram_mib": 5980.85,
+      "margin_mib": 219.15,
+      "fits": true,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.0,
+      "spill_mib": 887.81,
+      "ram_mib": 5390.45,
+      "margin_mib": 809.55,
+      "fits": true,
+      "max_bpw": 1.20568
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": "published",
+      "spill_mib": 4639.81,
+      "ram_mib": 9142.45,
+      "margin_mib": -2942.45,
+      "fits": false,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.5,
+      "spill_mib": 3055.81,
+      "ram_mib": 7558.45,
+      "margin_mib": -1358.45,
+      "fits": false,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.3,
+      "spill_mib": 2268.61,
+      "ram_mib": 6771.25,
+      "margin_mib": -571.25,
+      "fits": false,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.25,
+      "spill_mib": 2071.81,
+      "ram_mib": 6574.45,
+      "margin_mib": -374.45,
+      "fits": false,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.2,
+      "spill_mib": 1875.01,
+      "ram_mib": 6377.65,
+      "margin_mib": -177.65,
+      "fits": false,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.15,
+      "spill_mib": 1678.21,
+      "ram_mib": 6180.85,
+      "margin_mib": 19.15,
+      "fits": true,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q1",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.0,
+      "spill_mib": 1087.81,
+      "ram_mib": 5590.45,
+      "margin_mib": 609.55,
+      "fits": true,
+      "max_bpw": 1.15487
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": "published",
+      "spill_mib": 4039.81,
+      "ram_mib": 11289.1,
+      "margin_mib": -5089.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.5,
+      "spill_mib": 2455.81,
+      "ram_mib": 9705.1,
+      "margin_mib": -3505.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.3,
+      "spill_mib": 1668.61,
+      "ram_mib": 8917.9,
+      "margin_mib": -2717.9,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.25,
+      "spill_mib": 1471.81,
+      "ram_mib": 8721.1,
+      "margin_mib": -2521.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.2,
+      "spill_mib": 1275.01,
+      "ram_mib": 8524.3,
+      "margin_mib": -2324.3,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.15,
+      "spill_mib": 1078.21,
+      "ram_mib": 8327.5,
+      "margin_mib": -2127.5,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 400,
+      "routed_bpw": 1.0,
+      "spill_mib": 487.81,
+      "ram_mib": 7737.1,
+      "margin_mib": -1537.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": "published",
+      "spill_mib": 4239.81,
+      "ram_mib": 11489.1,
+      "margin_mib": -5289.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.5,
+      "spill_mib": 2655.81,
+      "ram_mib": 9905.1,
+      "margin_mib": -3705.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.3,
+      "spill_mib": 1868.61,
+      "ram_mib": 9117.9,
+      "margin_mib": -2917.9,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.25,
+      "spill_mib": 1671.81,
+      "ram_mib": 8921.1,
+      "margin_mib": -2721.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.2,
+      "spill_mib": 1475.01,
+      "ram_mib": 8724.3,
+      "margin_mib": -2524.3,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.15,
+      "spill_mib": 1278.21,
+      "ram_mib": 8527.5,
+      "margin_mib": -2327.5,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 600,
+      "routed_bpw": 1.0,
+      "spill_mib": 687.81,
+      "ram_mib": 7937.1,
+      "margin_mib": -1737.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": "published",
+      "spill_mib": 4439.81,
+      "ram_mib": 11689.1,
+      "margin_mib": -5489.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.5,
+      "spill_mib": 2855.81,
+      "ram_mib": 10105.1,
+      "margin_mib": -3905.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.3,
+      "spill_mib": 2068.61,
+      "ram_mib": 9317.9,
+      "margin_mib": -3117.9,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.25,
+      "spill_mib": 1871.81,
+      "ram_mib": 9121.1,
+      "margin_mib": -2921.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.2,
+      "spill_mib": 1675.01,
+      "ram_mib": 8924.3,
+      "margin_mib": -2724.3,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.15,
+      "spill_mib": 1478.21,
+      "ram_mib": 8727.5,
+      "margin_mib": -2527.5,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 800,
+      "routed_bpw": 1.0,
+      "spill_mib": 887.81,
+      "ram_mib": 8137.1,
+      "margin_mib": -1937.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": "published",
+      "spill_mib": 4639.81,
+      "ram_mib": 11889.1,
+      "margin_mib": -5689.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.5,
+      "spill_mib": 3055.81,
+      "ram_mib": 10305.1,
+      "margin_mib": -4105.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.3,
+      "spill_mib": 2268.61,
+      "ram_mib": 9517.9,
+      "margin_mib": -3317.9,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.25,
+      "spill_mib": 2071.81,
+      "ram_mib": 9321.1,
+      "margin_mib": -3121.1,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.2,
+      "spill_mib": 1875.01,
+      "ram_mib": 9124.3,
+      "margin_mib": -2924.3,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.15,
+      "spill_mib": 1678.21,
+      "ram_mib": 8927.5,
+      "margin_mib": -2727.5,
+      "fits": false,
+      "max_bpw": null
+    },
+    {
+      "ple": "Q2",
+      "gpu_overhead_mib": 1000,
+      "routed_bpw": 1.0,
+      "spill_mib": 1087.81,
+      "ram_mib": 8337.1,
+      "margin_mib": -2137.1,
+      "fits": false,
+      "max_bpw": null
+    }
+  ]
+}

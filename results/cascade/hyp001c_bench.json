@@ -1,0 +1,63 @@
+{
+  "experiment": "HYP-001c",
+  "model": "$HOME/cascade-exp/models/Nemotron-Labs-Cascade-3-30B-A3B-OutIQ4NL.gguf",
+  "results": [
+    {
+      "name": "outiq4_ncmoe28_ub128",
+      "rc": 0,
+      "oom": false,
+      "wall_s": 172.58,
+      "pp_tps": 103.36,
+      "tg_tps": 42.6,
+      "gpu_pre": {
+        "temp_c": 33.0,
+        "vram_used_mib": 159,
+        "vram_free_mib": 5590
+      },
+      "gpu_post": {
+        "temp_c": 41.0,
+        "vram_used_mib": 159,
+        "vram_free_mib": 5590
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "outiq4_ncmoe27_ub128",
+      "rc": 0,
+      "oom": false,
+      "wall_s": 183.21,
+      "pp_tps": 106.11,
+      "tg_tps": 38.4,
+      "gpu_pre": {
+        "temp_c": 39.0,
+        "vram_used_mib": 159,
+        "vram_free_mib": 5590
+      },
+      "gpu_post": {
+        "temp_c": 43.0,
+        "vram_used_mib": 245,
+        "vram_free_mib": 5504
+      },
+      "stderr_tail": ""
+    },
+    {
+      "name": "outiq4_ncmoe27_ub64",
+      "rc": 0,
+      "oom": false,
+      "wall_s": 163.08,
+      "pp_tps": 73.92,
+      "tg_tps": 43.62,
+      "gpu_pre": {
+        "temp_c": 41.0,
+        "vram_used_mib": 245,
+        "vram_free_mib": 5504
+      },
+      "gpu_post": {
+        "temp_c": 45.0,
+        "vram_used_mib": 245,
+        "vram_free_mib": 5504
+      },
+      "stderr_tail": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "hyp_id": "HYP-001c",
+  "model": "cascade",
+  "config_label": "OutIQ4NL_ncmoe28_embcpu_kvq4_ub128_jinja",
+  "priority_mode": "speed_and_quality",
+  "ctx": 8192,
+  "warm_tg_tps": 42.6,
+  "cold_tg_tps": 0.0,
+  "pp_tps": 103.36,
+  "peak_vram_mib": 5305,
+  "peak_gpu_temp_c": 51.0,
+  "quality_score": 4.0,
+  "quality_max": 5.0,
+  "tool_call_native_ok": true,
+  "smoke_passed": true,
+  "binary_path": "$HOME/TRACE/llama-latest/llama-b13171/llama-server",
+  "model_path": "$HOME/cascade-exp/models/Nemotron-Labs-Cascade-3-30B-A3B-OutIQ4NL.gguf",
+  "source_speed_json": "results/20261225/HYP-001c/bench_results.json (outiq4_ncmoe28_ub128: pp512/tg64)",
+  "source_quality_json": "results/20261225/HYP-001c/result.json (OutIQ4NL @ ncmoe=27)",
+  "notes": "output.weight Q8_0 (357 MiB) -> IQ4_NL (189 MiB) saved 168 MiB with zero collateral damage; unlocked ncmoe=27 (tg=43.62 @ ub64, pp=106.11 @ ub128). ncmoe=28 recommended for safer VRAM headroom (~5.3 GiB) at pp=103.36, tg=42.60."
+}
